@@ -36,4 +36,4 @@ company-dev-standard/
 
 ## 版本
 
-当前 `v0.7.0`（本地草稿，未发布）。看 `CHANGELOG.md`。
+当前版本以 `CHANGELOG.md` 顶部为唯一真源（本地草稿，未发布）。
