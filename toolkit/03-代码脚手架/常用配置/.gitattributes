@@ -1,0 +1,72 @@
+# =============================================================================
+# .gitattributes —— 固定 git 眼里的换行符与二进制判定
+# 复制到仓库根目录，文件名保持 .gitattributes。
+#
+# 为什么需要它：Windows 和 macOS/Linux 对换行符的默认处理不一样。不写这份文件，
+# 同一个人改一行，另一个人会看到整文件改动（每个行尾都变了），评审直接没法看。
+# 更麻烦的是脚本和图片：换行被改的 shell 脚本会跑不起来，被当文本处理的图片会损坏。
+#
+# 改哪里：
+#   1. 技术栈相关的段落：用不到就整段删（例如不做 Python 就删 Python 段）。
+#   2. 二进制的清单：项目里出现新的二进制格式（.psd、.woff2、.sketch）就加进去。
+#   3. 不要改 "* text=auto eol=lf" 这一行，它是全仓库的默认。
+# =============================================================================
+
+# ---- 默认：所有文本按 LF 存进仓库，检出不改 ----
+* text=auto eol=lf
+
+# ---- 脚本：明确各自的换行符，避免「我的机器上能跑」----
+*.sh        text eol=lf
+*.bash      text eol=lf
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# ---- 文本文件：强制按文本处理并统一 LF ----
+*.md        text eol=lf
+*.txt       text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.css       text eol=lf
+*.js        text eol=lf
+*.ts        text eol=lf
+*.vue       text eol=lf
+*.html      text eol=lf
+*.py        text eol=lf
+
+# ---- 二进制：不许 git 动它们 ----
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.ico       binary
+*.pdf       binary
+*.zip       binary
+*.gz        binary
+*.7z        binary
+*.mp4       binary
+*.webm      binary
+*.mp3       binary
+*.ttf       binary
+*.otf       binary
+*.woff      binary
+*.woff2     binary
+*.psd       binary
+*.sketch    binary
+*.xlsx      binary
+*.docx      binary
+*.pptx      binary
+
+# ---- 生成/压缩文件：不让它们出现在语言统计和 diff 里，评审更干净 ----
+*.min.js    linguist-generated=true -diff
+*.min.css   linguist-generated=true -diff
+*-lock.json linguist-generated=true
+package-lock.json linguist-generated=true
+pnpm-lock.yaml    linguist-generated=true
+yarn.lock         linguist-generated=true
+
+# ---- 文档目录不计入代码统计（按需保留）----
+docs/**     linguist-documentation

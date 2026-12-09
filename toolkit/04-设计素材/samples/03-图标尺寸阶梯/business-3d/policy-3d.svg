@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="春考政策">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9A4D"/>
+      <stop offset=".55" stop-color="#F26A2E"/>
+      <stop offset="1" stop-color="#D24E1C"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF3"/>
+      <stop offset=".6" stop-color="#FFF3D3"/>
+      <stop offset="1" stop-color="#F4DCA8"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE38A"/>
+      <stop offset=".5" stop-color="#F5B93B"/>
+      <stop offset="1" stop-color="#D98A17"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="34" stdDeviation="30" flood-color="#5A1E0A" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <ellipse cx="512" cy="828" rx="300" ry="46" fill="#5A1E0A" opacity=".13"/>
+  <g filter="url(#shadow)">
+    <path d="M190 330q0-30 30-38l280-52q12-2 24 0l280 52q30 8 30 38v380q0 32-32 40l-278 50q-12 2-24 0l-278-50q-32-8-32-40Z" fill="#B84A1A"/>
+    <path d="M210 330q0-24 24-30l266-48q12-2 24 0l266 48q24 6 24 30v366q0 26-26 32l-264 48q-12 2-24 0l-264-48q-26-6-26-32Z" fill="url(#cover)"/>
+    <path d="M248 348q0-18 18-22l230-40q10-2 10 10v404q0 12-12 14l-228 34q-18 3-18-15Z" fill="url(#page)"/>
+    <path d="M776 348q0-18-18-22l-230-40q-10-2-10 10v404q0 12 12 14l228 34q18 3 18-15Z" fill="url(#page)"/>
+    <path d="M506 296h12v404h-12Z" fill="#E8C98B" opacity=".85"/>
+    <g stroke="#E2B96F" stroke-width="20" stroke-linecap="round" opacity=".78">
+      <path d="M300 414h150M300 468h150M300 522h126"/>
+      <path d="M574 414h150M574 468h150M598 522h126"/>
+    </g>
+    <path d="M690 606 630 686h40l-20 82 62-72-20-10Z" fill="#E09A2A"/>
+    <circle cx="690" cy="646" r="86" fill="url(#seal)" stroke="#B97813" stroke-width="5"/>
+    <circle cx="690" cy="646" r="58" fill="none" stroke="#FFF3C4" stroke-width="8" opacity=".85"/>
+    <path d="m662 646 18 18 38-38" fill="none" stroke="#FFF8E0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 330h604v92q-302 54-604 0Z" fill="url(#gloss)" opacity=".5"/>
+  </g>
+</svg>

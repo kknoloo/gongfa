@@ -1,0 +1,97 @@
+/* 春考同行 · 已选视觉方向。通过 ?theme=tongxing 预览。 */
+html[data-theme="tongxing"] {
+  --ink:#184b3c; --ink-deep:#12382d; --text:#182e2a; --muted:#4c655e;
+  --paper:#f5f8f2; --white:#fff; --line:#d8e5de; --control:#859e92;
+  --blue-wash:#e0f1e4; --brick:#963b2c; --brick-wash:#fff0e9;
+  --success:#287446; --disabled:#edf2ef; --focus:#2345c5;
+  --card:18px; --small:10px;
+  --lilac:#ebe7fc; --lilac-text:#433770; --mint:#e1f2e4;
+  --indigo:#283ddc; --lime:#e5fb65; --data:#f0f5f3;
+  --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","HarmonyOS Sans SC",sans-serif;
+  --serif:var(--sans);
+}
+[data-theme="tongxing"] body { font:1rem/1.55 var(--sans) }
+[data-theme="tongxing"] h1 { font-size:1.875rem; line-height:1.22; font-weight:800 }
+[data-theme="tongxing"] h2 { font-size:1.25rem; line-height:1.3; font-weight:750 }
+[data-theme="tongxing"] h3 { font-size:1.0625rem; line-height:1.4; font-weight:700 }
+[data-theme="tongxing"] .meta { font-size:.8125rem; line-height:1.55 }
+[data-theme="tongxing"] .brand { letter-spacing:-.025em }
+[data-theme="tongxing"] .edition { color:var(--green,var(--ink)); background:var(--mint); padding:5px 10px; border-radius:8px }
+[data-theme="tongxing"] .top { background:#fafdF9 }
+[data-theme="tongxing"] :focus-visible { outline-color:var(--focus) }
+[data-theme="tongxing"] ::selection { background:#d7ecde; color:var(--ink-deep) }
+[data-theme="tongxing"] .hero { border-radius:22px; background:var(--indigo); color:white }
+[data-theme="tongxing"] .hero-art {
+  position:relative; isolation:isolate; overflow:hidden; background:none;
+  min-height:200px; padding:20px; color:white;
+}
+[data-theme="tongxing"] .hero-art::before,[data-theme="tongxing"] .hero-art::after {
+  content:""; position:absolute; z-index:-1; width:65%; height:110%; border:1px solid #a9b5ff;
+  border-radius:50%; left:51%; top:24%; transform:rotate(-32deg);
+}
+[data-theme="tongxing"] .hero-art::before { box-shadow:0 0 0 20px #adbdff55 }
+[data-theme="tongxing"] .hero-art::after { left:60%; top:45%; height:90% }
+[data-theme="tongxing"] .hero-copy { background:none; max-width:100% }
+[data-theme="tongxing"] .hero .meta,[data-theme="tongxing"] .hero h1 { color:white }
+[data-theme="tongxing"] .hero h1 { margin-block:8px 10px; font:800 1.45rem/1.28 var(--sans) }
+[data-theme="tongxing"] .count { font:800 4.55rem/.94 Arial,var(--sans); color:var(--lime); letter-spacing:-.04em }
+[data-theme="tongxing"] .count-unit { color:var(--lime); font-size:1.2rem; padding-left:8px }
+[data-theme="tongxing"] .hero-action { background:var(--lime); color:#1b2d24 }
+[data-theme="tongxing"] .hero-action .ico { filter:none }
+[data-theme="tongxing"] .quick { background:var(--mint); border-color:transparent }
+[data-theme="tongxing"] .quick .icon-pad { background:var(--white); border-radius:12px; width:42px; height:42px }
+[data-theme="tongxing"] .quick a:nth-child(even) .icon-pad { background:var(--lilac) }
+[data-theme="tongxing"] .quick a:hover { background:#d1e9d7; border-radius:10px }
+[data-theme="tongxing"] .list .row { padding-inline:4px }
+[data-theme="tongxing"] .schedule time { color:var(--ink); min-width:4.7em }
+[data-theme="tongxing"] .schedule .row { align-items:baseline }
+[data-theme="tongxing"] .article-title { font:800 1.875rem/1.25 var(--sans); text-wrap:balance }
+[data-theme="tongxing"] .article-head { border-bottom:1px solid #aac8b8 }
+[data-theme="tongxing"] .article-body { font:1.0625rem/1.8 var(--sans) }
+[data-theme="tongxing"] .article-body h2 { font-size:1.2rem; line-height:1.4 }
+[data-theme="tongxing"] .lede { background:var(--lilac); color:#322b59; border-radius:14px }
+[data-theme="tongxing"] .panel { border-color:var(--line) }
+[data-theme="tongxing"] .tag { border-radius:8px; padding:4px 8px; width:fit-content; font-size:.8125rem }
+[data-theme="tongxing"] .tag[data-tone="official"] { background:var(--mint); color:var(--ink) }
+[data-theme="tongxing"] .tag[data-tone="demo"] { background:var(--lilac); color:var(--lilac-text) }
+[data-theme="tongxing"] .tag[data-tone="local"] { background:#edf1f4; color:#3b515b }
+[data-theme="tongxing"] .tag[data-tone="missing"],[data-theme="tongxing"] .tag.wait { background:#fff1dd; color:#724517 }
+[data-theme="tongxing"] .tag[data-tone="error"] { background:var(--brick-wash); color:var(--brick) }
+[data-theme="tongxing"] .figure { font-size:2.25rem; line-height:1.1; letter-spacing:-.02em }
+[data-theme="tongxing"] .score-bands,[data-theme="tongxing"] .result-list { font-variant-numeric:tabular-nums }
+[data-theme="tongxing"] .score-bands dl { border-bottom-color:var(--line) }
+[data-theme="tongxing"] .query-width { width:min(100%,760px) }
+[data-theme="tongxing"] #score-result > :first-child { background:var(--data) }
+[data-theme="tongxing"] .nav-item[aria-current] .ico { background:none; box-shadow:none }
+[data-theme="tongxing"] .nav-item[aria-current] { background:var(--mint); border-radius:10px }
+[data-theme="tongxing"] .nav-item[aria-disabled="true"] { color:#59726a }
+[data-theme="tongxing"] .sample-icon-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr)); gap:10px }
+[data-theme="tongxing"] .sample-icon-grid a { justify-content:start }
+[data-theme="tongxing"] .tone-row { display:flex; flex-wrap:wrap; gap:8px }
+html[data-theme="tongxing"][data-type="large"] .count { font-size:3.4rem }
+html[data-theme="tongxing"][data-type="large"] .hero-art { min-height:0 }
+[data-theme="tongxing"] .theme-return { font-weight:700 }
+@media (prefers-reduced-motion:no-preference) {
+  [data-theme="tongxing"] .button,[data-theme="tongxing"] .row { transition:background-color 120ms ease-out }
+  [data-theme="tongxing"] .button:active { transform:translateY(1px) }
+}
+
+
+[data-theme="tongxing"] .chart-panel { padding:20px; background:#fafffb; border-color:#cbded3 }
+[data-theme="tongxing"] .chart-panel h2 { margin-bottom:3px }
+[data-theme="tongxing"] .chart-panel .pills { margin-block:4px }
+[data-theme="tongxing"] .chart-insight { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; padding:12px; background:var(--mint); border-radius:12px }
+[data-theme="tongxing"] .chart-insight strong { font:750 2.5rem/1 Arial,var(--sans); font-variant-numeric:tabular-nums; letter-spacing:-.035em }
+[data-theme="tongxing"] .chart-plot { height:216px; position:relative; min-width:0 }
+[data-theme="tongxing"] .chart-values { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7.75em),1fr)); gap:8px }
+[data-theme="tongxing"] .chart-value { display:grid; text-align:left; gap:4px; padding:8px 10px; background:white; border:1px solid var(--line); border-radius:9px; min-height:48px; font-size:.875rem }
+[data-theme="tongxing"] .chart-value strong { font-size:1.02rem; font-variant-numeric:tabular-nums }
+[data-theme="tongxing"] .chart-value[aria-pressed="true"] { background:var(--mint); border-color:#568771 }
+[data-theme="tongxing"] .chart-source { padding-top:10px; border-top:1px solid var(--line) }
+html[data-theme="tongxing"][data-type="large"] .chart-values { grid-template-columns:1fr }
+html[data-theme="tongxing"][data-type="large"] .chart-panel { padding:12px }
+html[data-theme="tongxing"][data-type="large"] .chart-plot { height:210px }
+
+html:not([data-theme="tongxing"]) .theme-only { display:none }
+html[data-theme="tongxing"]:not([data-type="large"]) [data-chart-view="history"] .chart-values { grid-template-columns:repeat(3,minmax(0,1fr)) }
+[data-theme="tongxing"] .score-help { padding:12px 16px; border:1px solid var(--line); border-radius:var(--card); background:var(--white) }

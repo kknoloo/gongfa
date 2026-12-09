@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="春考时间轴">
+  <defs>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#84E6DA"/>
+      <stop offset=".5" stop-color="#2CC6B8"/>
+      <stop offset="1" stop-color="#128A82"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="34" stdDeviation="30" flood-color="#06413C" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <ellipse cx="512" cy="832" rx="300" ry="44" fill="#06413C" opacity=".13"/>
+  <g filter="url(#shadow)">
+    <rect x="180" y="420" width="664" height="250" rx="86" fill="#0C6F68"/>
+    <rect x="160" y="400" width="664" height="250" rx="86" fill="url(#band)"/>
+    <path d="M300 525h424" stroke="#F7FFFD" stroke-width="26" stroke-linecap="round"/>
+    <g fill="#F7FFFD" stroke="#0C6F68" stroke-width="18">
+      <circle cx="300" cy="525" r="44"/>
+      <circle cx="512" cy="525" r="56"/>
+      <circle cx="724" cy="525" r="44"/>
+    </g>
+    <path d="M512 292v168" stroke="#F7FFFD" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="512" cy="282" r="32" fill="#F7FFFD" stroke="#0C6F68" stroke-width="12"/>
+    <path d="M160 400h664v112q-332 54-664 0Z" fill="url(#gloss)" opacity=".42"/>
+  </g>
+</svg>

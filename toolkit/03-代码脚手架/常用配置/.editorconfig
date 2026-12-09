@@ -1,0 +1,50 @@
+# =============================================================================
+# .editorconfig —— 让不同编辑器对「缩进、换行、编码」达成一致
+# 复制到仓库根目录，文件名保持 .editorconfig。
+#
+# 改哪里：
+#   1. 缩进宽度：搜 indent_size。JS/TS/JSON/YAML 用 2，Java/Kotlin/Python 用 4。
+#   2. 换行风格：搜 end_of_line。团队统一用 lf；只有 Windows 批处理与 PowerShell
+#      脚本保留 crlf（写到下面的 [*.{ps1,bat,cmd}] 段里）。
+#   3. 用不到的段落整段删掉，别留一堆空规则。
+#
+# 它不做什么：不格式化代码、不排序 import。只管上面这几件格式事。
+# =============================================================================
+root = true
+
+# ---- 所有文件的默认规则 ----
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# ---- Markdown：行尾两个空格表示换行，所以不裁剪 ----
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# ---- Web / 脚本 / 配置：2 空格 ----
+[*.{js,jsx,ts,tsx,mjs,cjs,vue,json,jsonc,css,scss,less,html,yml,yaml}]
+indent_size = 2
+
+# ---- JVM / Python：4 空格（用不到就删）----
+[*.{java,kt,kts,py,go,rs,cs,c,cpp,h}]
+indent_size = 4
+
+# ---- Windows 脚本必须是 CRLF，否则 cmd 解析出错 ----
+[*.{ps1,psm1,bat,cmd}]
+end_of_line = crlf
+
+# ---- 这些文件天然用 Tab，别改 ----
+[Makefile]
+indent_style = tab
+[*.{go,mod}]
+indent_style = tab
+
+# ---- 锁文件与生成文件：不必检查格式，省时间 ----
+[*.{lock,png,jpg,jpeg,gif,webp,ico,pdf,zip,svg}]
+insert_final_newline = false
+trim_trailing_whitespace = false

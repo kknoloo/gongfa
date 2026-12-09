@@ -1,0 +1,15 @@
+# 换项目要改哪里：
+#   1) 把 @ 后面的用户名换成公司 GitHub 账号（不是显示名）；
+#   2) 路径改成你仓库真实的目录结构；
+#   3) 最后一行 `*` 是兜底负责人，必须留一个——没人认领的文件出事了没人管。
+# 用法：复制到新仓库 .github/CODEOWNERS。
+# 规则：后写的规则优先于先写的；`*` 一行放最后；同一文件有多个负责人就写多个 @。
+
+# 兜底：没被下面规则命中的文件都归这个人
+* @your-github-name
+
+# 例：前端归 A，后端归 B，部署与 CI 归 C
+# /web/            @frontend-owner
+# /server/         @backend-owner
+# /.github/        @ops-owner
+# /docs/           @docs-owner

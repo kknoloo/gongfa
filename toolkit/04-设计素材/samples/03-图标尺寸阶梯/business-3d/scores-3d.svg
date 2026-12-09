@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="分数线">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8C92"/>
+      <stop offset=".5" stop-color="#F04B5A"/>
+      <stop offset="1" stop-color="#C9273C"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="34" stdDeviation="30" flood-color="#5A0B18" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <ellipse cx="512" cy="830" rx="292" ry="44" fill="#5A0B18" opacity=".13"/>
+  <g filter="url(#shadow)">
+    <rect x="220" y="220" width="584" height="584" rx="104" fill="#A81D30"/>
+    <rect x="200" y="200" width="584" height="584" rx="104" fill="url(#tile)"/>
+    <g stroke="#FFFFFF" stroke-width="4" opacity=".14">
+      <path d="M280 400h424M280 510h424M280 620h424"/>
+    </g>
+    <path d="M286 612 430 468l120 82 190-176" fill="none" stroke="#FFD76A" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#FFD76A" stroke="#C98A13" stroke-width="5">
+      <circle cx="286" cy="612" r="34"/>
+      <circle cx="430" cy="468" r="34"/>
+      <circle cx="550" cy="550" r="34"/>
+      <circle cx="740" cy="374" r="34"/>
+    </g>
+    <path d="M200 200h584v150q-292 64-584 0Z" fill="url(#gloss)" opacity=".45"/>
+  </g>
+</svg>

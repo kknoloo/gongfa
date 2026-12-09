@@ -1,0 +1,99 @@
+# =============================================================================
+# 项目 .gitignore 骨架
+# 用法：跟着 starter/ 一起复制到新仓库根目录，文件名保持 .gitignore。
+# 原则：通用段（第 1–4 段）整段保留；用不到的段删掉；项目专属规则追加到文件末尾。
+# 每条后面都写了「为什么挡」——想删之前先看理由，别凭感觉删。
+# =============================================================================
+
+# --- 1. 操作系统与编辑器垃圾 ---
+# 为什么挡：跟项目无关、每台机器都不一样。不挡的话每次 PR 都混进一堆无意义改动，
+# 评审时真正要看的代码就被淹了。
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# --- 2. 本地配置、密钥、签名材料（红线，不许删）---
+# 为什么挡：密钥一旦进了 Git 历史，删文件也没用——任何人 clone 都能翻到。
+# 正确做法：只提交带占位值的 .env.example，真实值各人本地填、部署时由密钥管理器注入。
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+local.properties
+secrets.*
+!secrets.example.*
+
+# --- 3. 日志与临时文件 ---
+# 为什么挡：每天变化、没有复用价值，提交后会互相覆盖制造冲突。
+*.log
+logs/
+tmp/
+temp/
+.cache/
+.tmp/
+nohup.out
+
+# --- 4. 依赖与构建产物（红线，不许删）---
+# 为什么挡：都能从源码重新生成，体积又大。GitHub 单文件上限 100 MB，
+# 超了直接推不上去，清历史非常麻烦。
+node_modules/
+.pnpm-store/
+dist/
+build/
+out/
+coverage/
+.next/
+.nuxt/
+*.apk
+*.aab
+*.hap
+*.ipa
+*.exe
+*.dmg
+*.AppImage
+
+# --- 5. 语言/框架专属（用不到的整段删掉）---
+# Node
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.g.dart
+# Java / Kotlin / Android
+.gradle/
+*.iml
+local.properties
+# Go
+*.test
+*.out
+
+# --- 6. 测试与验收产物 ---
+# 为什么挡：截图、报告、临时导出随时重跑都有，入库只会让仓库越来越大。
+playwright-report/
+test-results/
+*.snap.tmp
+output/local-temp/
+
+# --- 7. 项目专属规则（追加在这里）---
+# 例：本项目的导出目录
+# output/export/

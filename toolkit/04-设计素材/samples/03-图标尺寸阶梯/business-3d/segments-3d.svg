@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="一分一段">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8CCBFF"/>
+      <stop offset=".5" stop-color="#2F8BFF"/>
+      <stop offset="1" stop-color="#1659C8"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DDF1FF"/>
+      <stop offset="1" stop-color="#9ED2FF"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="34" stdDeviation="28" flood-color="#0B2A5A" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <ellipse cx="512" cy="842" rx="300" ry="44" fill="#0B2A5A" opacity=".14"/>
+  <g filter="url(#shadow)">
+    <rect x="190" y="558" width="176" height="256" rx="42" fill="#0F4AA8"/>
+    <rect x="170" y="538" width="176" height="256" rx="42" fill="url(#bar)"/>
+    <rect x="170" y="538" width="176" height="42" rx="21" fill="url(#top)"/>
+    <rect x="420" y="338" width="200" height="476" rx="48" fill="#0F4AA8"/>
+    <rect x="400" y="318" width="200" height="476" rx="48" fill="url(#bar)"/>
+    <rect x="400" y="318" width="200" height="46" rx="23" fill="url(#top)"/>
+    <rect x="676" y="498" width="176" height="316" rx="42" fill="#0F4AA8"/>
+    <rect x="656" y="478" width="176" height="316" rx="42" fill="url(#bar)"/>
+    <rect x="656" y="478" width="176" height="42" rx="21" fill="url(#top)"/>
+    <path d="M170 538h176v110q-88 26-176 0Z" fill="url(#gloss)" opacity=".45"/>
+    <path d="M400 318h200v120q-100 28-200 0Z" fill="url(#gloss)" opacity=".45"/>
+    <path d="M656 478h176v110q-88 26-176 0Z" fill="url(#gloss)" opacity=".45"/>
+  </g>
+</svg>

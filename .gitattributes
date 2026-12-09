@@ -1,0 +1,5 @@
+﻿# 统一换行：文本一律 LF，二进制不转换
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.jpg binary

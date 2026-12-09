@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春考同行 · 春考生视觉主题</title>
+<link rel="icon" href="assets/school-seal.jpg">
+<style>
+:root {
+  color-scheme:light;
+  --ink:#152b29; --green:#184b3c; --muted:#4e6460; --line:#dbe6df;
+  --paper:#f6f9f3; --mint:#e2f3e4; --lavender:#eae6ff;
+  --violet:#46477c; --cobalt:#283ddc; --lime:#e5fb65;
+  font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); line-height:1.5; overflow-wrap:anywhere }
+h1,h2,h3,p,ol,dl,dd { margin:0 }
+img { display:block; max-width:100% }
+main { width:min(100%,1376px); margin:auto; padding:24px 44px 38px }
+.brand { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:800 }
+.brand img { width:36px; height:36px; border-radius:50% }
+.heading { display:flex; flex-wrap:wrap; gap:24px; align-items:end; justify-content:space-between; padding-block:30px 28px }
+h1 { font-size:4.25rem; line-height:1.03; color:var(--green); letter-spacing:-.055em; margin-bottom:14px }
+.heading p { color:var(--muted) }
+.palette { display:flex; flex-wrap:wrap; gap:10px }
+.swatch { display:grid; justify-items:center; gap:4px; min-width:50px; color:var(--muted); font-size:.75rem }
+.swatch i { width:42px; height:27px; border-radius:9px; background:var(--sample); border:1px solid #152b2920 }
+.examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.example { padding:20px; background:white; border:1px solid var(--line); border-radius:24px; min-width:0 }
+.example > header { display:grid; gap:4px; margin-bottom:16px }
+.example > header p { color:var(--muted); font-size:.875rem }
+.caption { display:flex; gap:9px; align-items:center; font-size:1.2rem; line-height:1.35 }
+.caption span { display:grid; place-items:center; width:30px; height:30px; flex:none; border-radius:10px; background:var(--mint); color:var(--green); font-size:.875rem }
+.focus .caption span { background:var(--cobalt); color:white }
+.data .caption span { background:#edf0f2; color:var(--ink) }
+.sample { min-height:395px; padding:16px; border-radius:18px; font-size:.9375rem; min-width:0 }
+.home { background:var(--mint) }
+.sample-top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; align-items:center; margin-bottom:14px }
+.sample-top b { font-size:1.125rem }
+.home .sample-top small { font-weight:700; color:var(--green) }
+.status { position:relative; background:var(--lavender); padding:16px 14px; border-radius:18px; color:#2e325d }
+.status small { font-weight:700; color:var(--violet) }
+.status h3 { font-size:1.35rem; margin:3px 0 }
+.schedule { list-style:none; padding:12px 0 0 0; margin:4px 0 0 }
+.schedule li { position:relative; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:3px 8px; padding:7px 0 7px 16px; margin-left:5px; border-left:2px solid #badac0 }
+.schedule li::before { content:""; position:absolute; inset:14px auto auto -5px; width:8px; height:8px; border-radius:50%; background:#6c927e }
+.schedule li:first-child { font-weight:800 }
+.schedule li:first-child::before { background:var(--green) }
+.schedule li time { color:var(--green); font-variant-numeric:tabular-nums }
+.home-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px }
+.shortcut { padding:7px 11px; background:#f6fff6; border-radius:9px; font-weight:700; color:var(--green) }
+.banner { background:var(--cobalt); color:#fff; position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:24px }
+.banner::before,.banner::after { content:""; position:absolute; z-index:-1; width:360px; height:200px; border-radius:50%; transform:rotate(-34deg); left:24%; top:28%; border:1px solid #9da9ff; box-shadow:0 0 0 24px #788bf942, 0 0 0 25px #9ca9ff8f }
+.banner::after { top:49%; left:37%; box-shadow:none; width:310px; height:180px }
+.banner .phase { padding:5px 9px; border:1px solid #e1e8ff; border-radius:8px; background:#2035be }
+.banner h3 { font-size:1.25rem; margin-top:17px }
+.day-count { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; color:var(--lime); font-weight:800; line-height:1 }
+.day-count strong { font-family:Arial,sans-serif; font-size:6.4rem; letter-spacing:-.09em; font-variant-numeric:tabular-nums; padding-right:.07em }
+.day-count span { font-size:1.5rem }
+.banner .date { margin-top:13px; font-weight:700 }
+.banner .callout { margin-top:24px; padding:10px 13px; border-radius:10px; background:var(--lime); color:#182627; font-weight:800 }
+.results { background:#f4f7f7 }
+.demo { padding:3px 8px; border-radius:7px; background:#e7eded; color:#354948; font-size:.75rem; font-weight:700 }
+.meta { color:var(--muted); font-size:.83rem }
+.result-title { margin-top:10px; font-size:1.1rem }
+.result-list { padding-block:10px; margin-top:10px; border-top:1px solid #cbd9d7 }
+.result-list > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:baseline; padding:9px 0; border-bottom:1px solid #d7e2e0 }
+.result-list dt span { display:block; color:var(--muted); font-size:.78rem }
+.result-list dd { font:700 1.63rem/1.2 Arial,sans-serif; font-variant-numeric:tabular-nums; text-align:end }
+.result-list dd small { font-family:"Microsoft YaHei UI",sans-serif; font-size:.83rem }
+.result-source { border-top:1px solid #cbd9d7; padding-top:10px; margin-top:10px }
+@media (max-width:66em) {
+  main { padding-inline:24px }
+  .examples { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:47em) {
+  main { padding:16px }
+  .heading { padding-block:20px }
+  h1 { font-size:3rem }
+  .examples { grid-template-columns:1fr }
+  .example { padding:14px }
+  .sample { min-height:0 }
+  .banner { min-height:310px }
+}
+@media (max-width:24em) {
+  .result-list > div { grid-template-columns:1fr; gap:4px }
+  .result-list dd { text-align:start }
+}
+html[data-text="200"] { font-size:200% }
+html[data-text="200"] .examples,
+html[data-text="200"] .result-list > div { grid-template-columns:1fr }
+html[data-text="200"] h1 { font-size:2.125rem }
+html[data-text="200"] .day-count strong { font-size:3.3rem }
+html[data-text="200"] .result-list dd { text-align:start }
+</style>
+<script>if (new URLSearchParams(location.search).get('text') === '200') document.documentElement.dataset.text = '200';</script>
+</head>
+<body>
+<main>
+<div class="brand"><img src="assets/school-seal.jpg" alt="申梦教育校徽" width="36" height="36">春考生</div>
+<header class="heading">
+  <div><h1>春考同行</h1><p>日常轻松好读，重要节点一眼看到。</p></div>
+  <div class="palette" aria-label="主题配色">
+    <span class="swatch"><i style="--sample:#e2f3e4"></i>浅绿</span>
+    <span class="swatch"><i style="--sample:#eae6ff"></i>雾紫</span>
+    <span class="swatch"><i style="--sample:#184b3c"></i>深绿</span>
+    <span class="swatch"><i style="--sample:#283ddc"></i>钴蓝</span>
+    <span class="swatch"><i style="--sample:#e5fb65"></i>亮黄绿</span>
+  </div>
+</header>
+<div class="examples">
+  <section class="example">
+    <header><h2 class="caption"><span>B</span>日常界面</h2><p>浅色、圆角、轻松的日程节奏</p></header>
+    <div class="sample home">
+      <div class="sample-top"><b>春考生</b><small>2027 上海春考</small></div>
+      <div class="status"><small>当前阶段</small><h3>考前准备</h3><p>先看考试时间和考场安排。</p></div>
+      <ol class="schedule">
+        <li><span>统一文化考试</span><time datetime="2027-01-09">1 月 9 日</time></li>
+        <li><span>查询文化成绩</span><time datetime="2027-01-27">1 月 27 日</time></li>
+        <li><span>填报专业志愿</span><time datetime="2027-02-21">2 月 21 日</time></li>
+      </ol>
+      <div class="home-links"><span class="shortcut">政策导读</span><span class="shortcut">院校与章程</span></div>
+    </div>
+  </section>
+  <section class="example focus">
+    <header><h2 class="caption"><span>A</span>重点时刻</h2><p>倒计时与首页重点横幅</p></header>
+    <div class="sample banner">
+      <small class="phase">考前准备</small>
+      <h3>距统一文化考试</h3>
+      <p class="day-count"><strong>40</strong><span>天</span></p>
+      <p class="date">1 月 9 日 · 语文、数学</p>
+      <span class="callout">查看考试日程</span>
+    </div>
+  </section>
+  <section class="example data">
+    <header><h2 class="caption"><span>C</span>分数对比</h2><p>年份、分数、口径和出处对齐</p></header>
+    <div class="sample results">
+      <div class="sample-top"><b>分数查询</b><span class="demo">联调演示</span></div>
+      <p class="meta">示例学院 · 计算机科学与技术</p>
+      <h3 class="result-title">专业校测资格线</h3>
+      <p class="meta">统一文化考试总分</p>
+      <dl class="result-list">
+        <div><dt>2027 年<span>所选年度</span></dt><dd>318.5 <small>分</small></dd></div>
+        <div><dt>2026 年<span>往年同口径</span></dt><dd>312.5 <small>分</small></dd></div>
+      </dl>
+      <p class="meta result-source">来源：联调演示数据</p>
+    </div>
+  </section>
+</div>
+</main>
+</body>
+</html>

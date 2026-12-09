@@ -1,0 +1,114 @@
+# =============================================================================
+# CI 占位骨架（每次提 PR 由 GitHub 自动跑的一轮检查）
+#
+# 现在它能做什么：只做「结构检查」——仓库该有的文件在不在、有没有误提交密钥。
+# 这一步不依赖任何技术栈，所以空仓库也能绿，不会一上来就红一片。
+#
+# 技术栈定了以后要改三处（都在本文件里搜 TODO 就能找到）：
+#   TODO-1  打开「依赖与构建」这一段，把 __NODE_VERSION__ 改成你的 Node 主版本
+#   TODO-2  把 lint / build / test 三条命令换成你项目的真实命令
+#   TODO-3  到 GitHub 仓库 Settings → Branches → 保护 main，把 job 名 check 设为
+#           required status check。不设的话 CI 红了照样能合，等于没门禁。
+#
+# 硬门禁 vs 软门禁：
+#   硬门禁 = 失败就不许合并（默认，绝大多数检查都该这样）。
+#   软门禁 = 步骤加 continue-on-error: true，红了也放行。只允许在「环境暂时不具备」
+#           时用，并且必须在 PR 里写清三件事：为什么软、谁负责、什么条件下转硬。
+# =============================================================================
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同一个分支连续推送时，取消上一轮还在跑的检查，省额度也省时间。
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---- 结构检查：任何项目都该过 ----
+      - name: 结构检查（必备文件）
+        shell: bash
+        run: |
+          set -e
+          missing=0
+          for f in README.md .gitignore AGENTS.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error file=$f::缺少必备文件：$f（从 starter 复制时漏了？）"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] && echo "必备文件齐全。"
+
+      - name: 密钥泄漏检查（只看文件名，保守判断）
+        shell: bash
+        run: |
+          set -e
+          # 只看被 git 跟踪的文件；.env.example 这类占位文件必须放行。
+          hits=$(git ls-files | grep -E '(^|/)\.env($|\.)|\.(pem|key|p12|pfx|jks|keystore)$' | grep -v '\.env\.example$' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::疑似密钥文件被提交："
+            echo "$hits"
+            exit 1
+          fi
+          echo "未发现被跟踪的密钥文件。"
+
+      # ---- TODO-1 / TODO-2：技术栈定了再打开这一段 ----
+      # 有 package.json 才跑，避免空仓库直接红。
+      - name: 安装依赖
+        if: ${{ hashFiles('package.json') != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: __NODE_VERSION__
+          # 确认你真的提交了 package-lock.json 后，再打开下面这行开缓存（能省一半 CI 时间）
+          # cache: npm
+
+      - name: 拉依赖（严格按锁文件）
+        if: ${{ hashFiles('package.json') != '' }}
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else echo "没有锁文件，跳过（正式项目应提交锁文件）"; fi
+
+      - name: 格式检查
+        if: ${{ hashFiles('package.json') != '' }}
+        shell: bash
+        run: |
+          # 改成你的真实命令，例如 npm run format:check。没有就删掉这一步。
+          npm run --if-present format:check
+
+      - name: 静态检查
+        if: ${{ hashFiles('package.json') != '' }}
+        shell: bash
+        run: |
+          # 改成你的真实命令，例如 npm run lint。没有就删掉这一步。
+          npm run --if-present lint
+
+      - name: 构建
+        if: ${{ hashFiles('package.json') != '' }}
+        shell: bash
+        run: |
+          # 构建里应包含类型检查（例如 tsc --noEmit）。只打包不查类型 =
+          # 把类型错误留到运行时。
+          npm run --if-present build
+
+      - name: 测试
+        if: ${{ hashFiles('package.json') != '' }}
+        shell: bash
+        run: |
+          # 改成你的真实命令，例如 npm test。没有测试就先保留这一步、
+          # 让它输出「暂无测试」，但不要永远没有。
+          npm test --if-present  # 注意：npm test 不存在时这一步会输出提示，不会失败

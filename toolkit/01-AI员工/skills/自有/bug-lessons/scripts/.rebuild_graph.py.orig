@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""从 bugs.jsonl 重建 error-graph.md：关系图谱 + 按类总结 + 反复出现分析。
+
+数据只追加、不改旧行；本脚本只读数据、重写生成的图谱文件。
+"""
+import argparse
+import json
+import os
+import sys
+from collections import defaultdict
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+CODEX_HOME = os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
+DEFAULT_DIR = os.environ.get("CODEX_LESSONS_DIR", r"D:\codex-global\lessons")
+
+
+def load(path):
+    records = []
+    if not os.path.exists(path):
+        return records
+    with open(path, "r", encoding="utf-8") as f:
+        for i, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError as e:
+                print(f"[warn] {path} 第 {i} 行 JSON 解析失败，已跳过：{e}", file=sys.stderr)
+    return records
+
+
+def g(r, key, default=""):
+    v = r.get(key, default)
+    if v is None:
+        return default
+    return str(v).strip()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lessons-dir", default=DEFAULT_DIR,
+                    help="数据与图谱所在目录（默认 $CODEX_HOME/lessons）")
+    args = ap.parse_args()
+    d = args.lessons_dir
+    data_file = os.path.join(d, "bugs.jsonl")
+    out_file = os.path.join(d, "error-graph.md")
+
+    records = load(data_file)
+
+    by_op = defaultdict(lambda: defaultdict(list))
+    for r in records:
+        op = g(r, "op") or "未分类"
+        series = g(r, "series") or "未归类"
+        by_op[op][series].append(r)
+
+    total = len(records)
+    n_series = sum(len(groups) for groups in by_op.values())
+    recurring = sorted(s for groups in by_op.values() for s, rs in groups.items() if len(rs) >= 2)
+
+    L = []
+    L.append("# 错误/缺陷 关系图谱")
+    L.append("")
+    L.append("> 由 `bug-lessons` skill 的 `rebuild_graph.py` 从 `bugs.jsonl` 自动生成，勿手改。")
+    L.append("")
+    L.append(f"- 总记录：{total}")
+    L.append(f"- 系列数：{n_series}")
+    L.append(f"- 反复出现系列：{len(recurring)}")
+    L.append("")
+
+    # mermaid 关系图：cause -> series -> op
+    L.append("## 关系图（原因 → 系列 → 操作类别）")
+    L.append("")
+    L.append("```mermaid")
+    L.append("graph LR")
+    ids = {}
+    def nid(kind, name):
+        key = (kind, name)
+        if key not in ids:
+            ids[key] = f"n{len(ids)}"
+        return ids[key]
+    edges = []
+    for op in sorted(by_op):
+        op_id = nid("op", op)
+        L.append(f'    {op_id}["{op}"]')
+        for series in sorted(by_op[op]):
+            rs = by_op[op][series]
+            cnt = len(rs)
+            label = series if cnt < 2 else f"{series} (×{cnt})"
+            s_id = nid("series", series)
+            L.append(f'    {s_id}["{label}"]')
+            edges.append(f"    {s_id} --> {op_id}")
+            for c in sorted({g(r, "cause") for r in rs if g(r, "cause")}):
+                c_id = nid("cause", c)
+                L.append(f'    {c_id}["{c}"]')
+                edges.append(f"    {c_id} -->|导致| {s_id}")
+    for e in edges:
+        L.append(e)
+    L.append("```")
+    L.append("")
+
+    if not by_op:
+        L.append("（暂无记录。出现 bug 后按 `bug-lessons` skill 追加 `bugs.jsonl` 并重建即可。）")
+        L.append("")
+
+    for op in sorted(by_op):
+        groups = by_op[op]
+        L.append(f"## 类别：{op}")
+        L.append("")
+        for series in sorted(groups):
+            rs = sorted(groups[series], key=lambda r: g(r, "ts"))
+            latest = rs[-1]
+            cnt = len(rs)
+            projects = sorted({g(r, "project") or "?" for r in rs})
+            symptom = g(latest, "symptom")
+            cause = g(latest, "cause")
+            fix = g(latest, "fix")
+            avoid = g(latest, "avoidance")
+            flag = "（反复出现 ×%d）" % cnt if cnt >= 2 else ""
+            L.append(f"### {series}{flag}")
+            L.append("")
+            L.append(f"- 涉及项目：{', '.join(projects)}")
+            L.append(f"- 最近出现：{g(latest, 'ts') or '-'}")
+            if symptom:
+                L.append(f"- 现象：{symptom}")
+            if cause:
+                L.append(f"- 根因：{cause}")
+            if fix:
+                L.append(f"- 修复：{fix}")
+            if avoid:
+                L.append(f"- 避免方法：{avoid}")
+            if cnt >= 2:
+                L.append(f"- 反复出现分析：该系列已出现 {cnt} 次，涉及 {len(projects)} 个项目，根因未被流程化规避；下次做「{op}」前必须把上述“避免方法”纳入检查清单。")
+            L.append("")
+
+    L.append("## 快速预检清单（按类别查询）")
+    L.append("")
+    for op in sorted(by_op):
+        L.append(f"### {op}")
+        for series in sorted(by_op[op]):
+            rs = by_op[op][series]
+            avoid = g(rs[-1], "avoidance") or "未记录"
+            L.append(f"- [{series}]（×{len(rs)}）：{avoid}")
+        L.append("")
+
+    with open(out_file, "w", encoding="utf-8") as f:
+        f.write("\n".join(L) + "\n")
+    print(f"已重建 {out_file}（记录 {total}，系列 {n_series}，反复出现 {len(recurring)}）")
+
+
+if __name__ == "__main__":
+    main()

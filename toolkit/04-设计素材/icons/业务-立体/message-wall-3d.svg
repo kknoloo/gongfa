@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="留言墙">
+  <defs>
+    <linearGradient id="noteBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EDF8FF"/>
+      <stop offset=".55" stop-color="#D6EBFF"/>
+      <stop offset="1" stop-color="#B7D8F5"/>
+    </linearGradient>
+    <linearGradient id="noteYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8D9"/>
+      <stop offset=".55" stop-color="#FFE9A8"/>
+      <stop offset="1" stop-color="#F3CC69"/>
+    </linearGradient>
+    <linearGradient id="noteCream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF4"/>
+      <stop offset=".55" stop-color="#FFF3CE"/>
+      <stop offset="1" stop-color="#F2D697"/>
+    </linearGradient>
+    <linearGradient id="pinFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9C8C"/>
+      <stop offset=".5" stop-color="#E46655"/>
+      <stop offset="1" stop-color="#B83C32"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="noteShadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="30" stdDeviation="28" flood-color="#0B2A4A" flood-opacity=".22"/>
+    </filter>
+    <filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5A1B14" flood-opacity=".35"/>
+    </filter>
+    <filter id="groundBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="512" cy="826" rx="300" ry="46" fill="#0B2A4A" opacity=".16" filter="url(#groundBlur)"/>
+
+  <g filter="url(#noteShadow)">
+    <g transform="translate(486 522) rotate(-12) translate(-250 -210)">
+      <rect x="0" y="0" width="500" height="420" rx="40" fill="url(#noteBlue)" stroke="#B9D7F4" stroke-width="3"/>
+      <rect x="18" y="18" width="464" height="384" rx="28" fill="url(#gloss)"/>
+      <path d="M500 330V380A40 40 0 0 1 460 420H410Z" fill="#A9CBE9" opacity=".55"/>
+    </g>
+
+    <g transform="translate(504 540) rotate(4) translate(-250 -210)">
+      <rect x="0" y="0" width="500" height="420" rx="40" fill="url(#noteYellow)" stroke="#E8C97A" stroke-width="3"/>
+      <rect x="18" y="18" width="464" height="384" rx="28" fill="url(#gloss)"/>
+      <path d="M500 330V380A40 40 0 0 1 460 420H410Z" fill="#E2BB5F" opacity=".5"/>
+    </g>
+
+    <g transform="translate(524 562) rotate(10) translate(-250 -210)">
+      <rect x="0" y="0" width="500" height="420" rx="40" fill="url(#noteCream)" stroke="#E4C47E" stroke-width="3"/>
+      <rect x="18" y="18" width="464" height="384" rx="28" fill="url(#gloss)"/>
+      <rect x="86" y="164" width="328" height="26" rx="13" fill="#D5B46A" opacity=".62"/>
+      <rect x="86" y="218" width="268" height="26" rx="13" fill="#D5B46A" opacity=".55"/>
+      <rect x="86" y="272" width="304" height="26" rx="13" fill="#D5B46A" opacity=".45"/>
+      <path d="M500 330V380A40 40 0 0 1 460 420H410Z" fill="#E2BB5F" opacity=".62"/>
+      <g filter="url(#pinShadow)">
+        <circle cx="250" cy="10" r="44" fill="url(#pinFill)" stroke="#A9322A" stroke-width="3"/>
+        <ellipse cx="236" cy="-4" rx="14" ry="10" fill="#FFFFFF" opacity=".55"/>
+      </g>
+    </g>
+  </g>
+</svg>
