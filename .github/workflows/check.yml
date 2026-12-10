@@ -14,7 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: 跑 selftest 全部用例
         shell: powershell
-        run: ./toolkit/01-AI员工/check-agents-layering/selftest.ps1
+        # 路径用通配避免中文字符：GitHub 生成的临时 .ps1 不带 BOM，PS 5.1 会按 ANSI 读成乱码
+        run: ./toolkit/01-*/check-agents-layering/selftest.ps1
 
   structure:
     name: 结构与命名
