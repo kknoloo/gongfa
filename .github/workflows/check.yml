@@ -1,0 +1,46 @@
+name: 规范自检
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  layering-selftest:
+    name: 分层检查器自测
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 跑 14 个用例
+        shell: pwsh
+        run: ./toolkit/01-AI员工/check-agents-layering/selftest.ps1
+
+  structure:
+    name: 结构与预算
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 必备文件与规模
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $required = @('手册.md','主文档.md','AI入口.md','CHANGELOG.md','README.md')
+          $missing = $required | Where-Object { -not (Test-Path $_) }
+          if ($missing) { throw "缺必备文件: $($missing -join ', ')" }
+
+          $appendix = (Get-ChildItem '附录' -Filter *.md).Count
+          if ($appendix -ne 6) { throw "附录应为 6 份，实际 $appendix" }
+
+          $tk = (Get-ChildItem 'toolkit' -Directory).Count
+          if ($tk -ne 8) { throw "toolkit 应为 8 类，实际 $tk" }
+
+          $chapters = (Select-String -Path '主文档.md' -Pattern '^## ' -Encoding utf8).Count
+          if ($chapters -lt 14) { throw "主文档章节数 $chapters < 14" }
+
+          # 英文文件名检查：除 .github、.git、toolkit 下技术产物外，说明类文档应为中文名
+          $bad = Get-ChildItem -Recurse -File -Filter *.md |
+            Where-Object { $_.FullName -notmatch '\\toolkit\\|\\\.github\\|\\附录\\' } |
+            Where-Object { $_.BaseName -match '^[A-Za-z0-9_\-\s]+$' }
+          if ($bad) { throw "这些说明文档未用中文命名: $($bad.Name -join ', ')" }
+
+          Write-Host "结构检查通过：附录 $appendix 份，toolkit $tk 类，主文档 $chapters 章"
