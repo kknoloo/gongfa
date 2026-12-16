@@ -11,6 +11,7 @@
 
 ## v0.8.0 — 2026-12-15（本地草稿，未发布）
 
+- **2026-12-16**　[原创技能](toolkit/01-AI员工/skills/自有/来源与许可.md) `bug-lessons` 和 `gongfa-distill` 分别附上 MIT 许可。移除旧的桌面打包技能。graphify、caveman、ponytail 和 security-audit 改为[按版本引用上游](toolkit/01-AI员工/skills/清单.md#upstream)，不再随包安装。
 - **2026-12-16**　补充[人与 AI 怎样共用行业经验](工法总纲.md#shared-practice)，说明[工法与 Skill 的重叠和分工](工法总纲.md#agent-skills)。为检验额外整理是否值得，在[效果验证](项目长期要求.md#learning)中加入与现成 Skill 的对照办法。实际收益待试点。
 - [总纲](工法总纲.md)串联原有交付路线、专业判断、工包和复盘。[提炼方法](工法提炼方法.md)补成功经验与反例，沿用第 10 章原规则。
 - [UI/UX 设计工法](专业工法/UIUX设计.md)以匿名化的教育工具为例，从一次选择和替换操作提炼设计判断与复测办法。新人独立试走和跨项目收益待验。
