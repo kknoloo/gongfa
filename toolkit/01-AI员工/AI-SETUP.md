@@ -29,7 +29,7 @@ Get-ChildItem -Force | Select-Object Name
 ```
 应能看到 `skills`、`templates`、`check-agents-layering` 和本目录的说明文件。
 
-2. 核对随包技能。应列出 `bug-lessons`、`gongfa-distill`，每项都有说明和许可文件。
+2. 核对随包技能。应列出 `bug-lessons`、`gongfa`、`gongfa-distill`，每项都有说明和许可文件。
 ```powershell
 Get-ChildItem -LiteralPath '.\skills\自有' -Directory | ForEach-Object {
     [pscustomobject]@{
@@ -56,7 +56,7 @@ Get-ChildItem '<项目根>' -Force | Select-Object Name
 # 步骤
 
 1. **读 `README.md`**，确认这个目录里有哪四类东西；读完再动手。
-2. **先看安装计划**　在本目录运行 `.\skills\一键安装.ps1 -List`，核对两项原创技能。此命令只列出清单。
+2. **先看安装计划**　在本目录运行 `.\skills\一键安装.ps1 -List`，核对三项原创技能。此命令只列出清单。
 3. **等确认，再执行**　获得安装授权后再运行 `.\skills\一键安装.ps1 -Apply`。可用 `-Dest` 指定目标目录。
 4. **确认装上了**：按脚本结尾打印的确认命令跑一遍；再让主人**重开**一个 AI 会话，问它「有哪些技能可用」，能报出名字才算真装上。
 5. **查许可**　[原创技能](skills/自有/来源与许可.md)按 MIT 许可提供。需要第三方技能时，按[清单](skills/清单.md#upstream)核对版本、来源与许可，指出尚未核实的条目。

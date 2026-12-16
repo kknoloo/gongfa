@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>七步实践单 · 工法</title>
+<title>七步实践单 · 工法试用版</title>
 <style>
 :root{
   color-scheme:light;
@@ -44,13 +44,61 @@ svg{flex-shrink:0;display:block}
 .primary{background:var(--green);color:white}
 .primary:hover{background:#054c40}
 #sample{color:var(--green)}
-.project{padding:1.5rem 0 1.25rem;align-items:flex-end}
+.project{padding:1.25rem 0 1rem;align-items:flex-end}
 .project>div{min-width:0;flex:1 1 24rem}
 .name{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
 .name label,.name output{font-size:.875rem;font-weight:500;color:var(--muted)}
 #title{font-size:1.75rem;font-weight:700;line-height:1.35;background:transparent;border:0;border-radius:0;border-bottom:1px dashed var(--edge);padding:.25rem 0}
 #title:hover,#title:focus{border-color:var(--green)}
-#mode{width:auto;min-width:min(10rem,100%)}
+#mode{width:min(10rem,100%);margin:0}
+.setup{margin:1.25rem 0;background:var(--paper);border-radius:16px;min-width:0}
+.setupBar{padding:.625rem 1.25rem;gap:.5rem}
+.setupBar label{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0;width:min(100%,17rem)}
+.setupBar>.row{min-width:0;max-width:100%}
+#toggleStart,#editFlags{color:var(--green);padding:.5rem}
+#toggleStart{display:flex;align-items:center;gap:.5rem}
+#toggleStart[aria-expanded=true] svg{transform:rotate(180deg)}
+#flagSummary{font-size:.875rem;font-weight:500;overflow-wrap:anywhere;min-width:0}
+#flagPane{border-top:1px solid var(--line);padding:1rem 1.75rem}
+#flagList,.examples{display:flex;gap:.5rem;flex-wrap:wrap}
+#flagList{margin:.625rem 0}
+#flagList button,.examples button{background:#f1f6f3;padding:.5rem .75rem;font-size:.9rem;color:var(--green)}
+#flagList button{border:1px solid var(--line)}
+#flagList button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#flagList button[aria-pressed=true]::before{content:"✓ "}
+.examples button:hover,#flagList button:hover{box-shadow:inset 0 0 0 1px var(--green)}
+#advice,#stepTip{white-space:pre-line;color:var(--muted);font-size:.9375rem}
+#starter{border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr}
+.ask,.message{padding:clamp(1.25rem,2.5vw,2rem);min-width:0}
+.ask h2{font-size:1.55rem;margin-bottom:.25rem}
+#wish{margin:.9rem 0 .625rem;font-size:1.0625rem;min-height:6rem}
+#signals:not(:empty){margin-top:.625rem}
+#practice{margin-top:1rem;padding-top:.875rem;border-top:1px solid var(--line)}
+#practice label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#method{width:min(100%,10rem);margin:0}
+#methodHint{font-size:.9375rem;margin:.5rem 0;color:var(--green)}
+#methodHint:empty{display:none}
+#signals button{color:var(--green);padding:.5rem;background:#e0f5e8;margin:.25rem .5rem .25rem 0}
+#brief{grid-column:1/-1;border-top:1px solid var(--line);padding:0 clamp(1.25rem,2.5vw,2rem)}
+#brief summary{padding:1rem 0;cursor:pointer;color:var(--green);font-weight:600;min-height:48px;overflow-wrap:anywhere}
+#brief label+label{margin-top:.625rem}
+#brief small{margin:.625rem 0 1rem}
+.message{background:var(--pine);color:#fff;display:flex;flex-direction:column;gap:.75rem}
+.message h2{display:flex;align-items:center;gap:.625rem;font-size:1.125rem;color:var(--mint)}
+.message small{color:#d3e9df}
+.message :focus-visible{outline-color:#ffcf8b}
+.message button{background:var(--mint);color:var(--pine);padding:.65rem 1.25rem}
+.message button:hover{background:white}
+#firstText,#askText{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+#firstText{line-height:1.7}
+#firstText[data-long]{overflow:auto;max-height:13.6em}
+#readFull{background:none;color:var(--mint);border:1px solid #9ab9ae;padding:.5rem .75rem}
+#readFull:hover{background:#255950}
+#askText{background:var(--fog);padding:1rem;margin-bottom:1rem;overflow:auto;max-height:42dvh}
+#firstState:empty,#stepTip:empty{display:none}
+#firstState{font-size:.9375rem;color:#ffdf9d}
+#stepTip{border-left:3px solid var(--green);padding-left:.875rem;margin-bottom:1rem}
+#reviewLine{margin-top:1rem}
 .project>label{min-width:0;max-width:100%}
 #tryCase{font-size:.875rem;padding:.5rem .75rem;color:var(--green)}
 #trial label{font-size:1rem}
@@ -100,7 +148,7 @@ h2{font-size:1.25rem;line-height:1.4}
 .footer{margin-top:.75rem;border-top:1px solid var(--line);padding-top:1rem}
 .bottom{margin-top:1rem;align-items:flex-start;gap:.25rem 1rem}
 #feedback:empty{display:none}
-#feedback{padding:.75rem 1rem;background:#fff6de;border-radius:8px;margin-bottom:1rem}
+#feedback{padding:.75rem 1rem;background:#fff6de;border-radius:8px;margin:1rem 0}
 dialog{border:0;border-radius:16px;width:min(42rem,94%);padding:1.5rem;color:var(--ink);max-height:92dvh}
 dialog::backdrop{background:#092c29a8}
 dialog section{margin-top:1rem}
@@ -109,6 +157,8 @@ dialog p{margin-bottom:.75rem}
 #preview{font:inherit;font-size:.9375rem;white-space:pre-wrap;background:#f2f6f4;padding:1rem;border:1px solid var(--line);border-radius:8px;max-height:44dvh;overflow:auto;margin:.75rem 0}
 [hidden]{display:none!important}
 @media(max-width:62rem){
+  #starter{grid-template-columns:minmax(0,1fr)}
+  .setupBar{padding:.625rem 1rem}
   .sheet{grid-template-columns:minmax(0,1fr)}
   aside{border-radius:16px 16px 0 0;padding:1rem 1.25rem;display:grid;gap:1rem;grid-template-columns:1fr 1fr;align-items:center}
   .mobile{display:block;color:var(--ink);margin:0}
@@ -117,6 +167,16 @@ dialog p{margin-bottom:.75rem}
   nav,.railNote{display:none}
 }
 @media(max-width:44rem){
+  .setup{margin:1rem 0}
+  .ask,.message,#flagPane{padding:1rem}
+  #brief{padding:0 1rem}
+  .ask h2{font-size:1.3rem}
+  .setupBar{padding:.5rem 1rem;gap:.25rem}
+  .setupBar>.row{gap:.25rem .5rem}
+  .setupBar label{justify-content:space-between;width:100%}
+  #toggleStart,#editFlags{padding-inline:0}
+  .message .row>button{flex:auto}
+  .examples button{flex:auto}
   .top .wrap{gap:.375rem}
   .actions{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
   .actions button{padding:.5rem .25rem;font-size:.875rem}
@@ -166,16 +226,71 @@ dialog p{margin-bottom:.75rem}
 </header>
 <noscript>请在启用 JavaScript 的本地浏览器打开，或参考项目长期要求中的七步路线。</noscript>
 <div class="wrap">
+  <p id="feedback" role="status"></p>
+  <section class="setup" aria-label="用 AI 开始和调整协作">
+    <div class="setupBar between">
+      <div class="row">
+        <button id="toggleStart" aria-expanded="true" aria-controls="starter">和 AI 开始
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <span id="flagSummary"></span>
+        <button id="editFlags" aria-expanded="false" aria-controls="flagPane">调整情况</button>
+      </div>
+      <label class="subtle">希望怎样协作
+        <select id="mode"><option>直接给结果</option><option>一起做决定</option><option>边做边学</option><option>帮我评审</option></select>
+      </label>
+    </div>
+    <section id="flagPane" hidden aria-labelledby="flagTitle">
+      <strong id="flagTitle">这件事还涉及什么？可多选，也可以先不选。</strong>
+      <div id="flagList" role="group" aria-labelledby="flagTitle"></div>
+      <p id="advice" aria-live="polite"></p>
+      <small>涉及收付款、真实用户数据、权限或正式发布，请选「需要独立复核」。改选会保留原文，请重新核对场景和证据。选项不授予权限。</small>
+    </section>
+    <div id="starter">
+      <div class="ask">
+        <h2><label for="wish">你想把哪件事做好？</label></h2>
+        <p class="subtle" id="helpWish">说一件事，贴一份初稿，或点个例子试试。也可以留空。</p>
+        <textarea id="wish" maxlength="2000" rows="3" aria-describedby="helpWish" placeholder="比如，手头的事太多了，我想知道今天先做哪件。"></textarea>
+        <div class="examples" role="group" aria-label="点一个例子试试">
+          <button>理清待办</button><button>准备一堂课</button><button>做个小工具</button><button>改招募文案</button>
+        </div>
+        <div id="signals" aria-label="可选提醒"></div>
+        <div id="practice" hidden>
+          <label for="method">借一条同行经验
+            <select id="method" aria-describedby="methodHint methodUse">
+              <option value="auto">自动推荐</option>
+              <option value="places">名额确认</option>
+              <option value="teach">检验理解</option>
+              <option value="handoff">交接责任</option>
+              <option value="none">这次不用</option>
+            </select>
+          </label>
+          <p id="methodHint" aria-live="polite"></p>
+          <small id="methodUse">按关键词推荐，只用于开场白。改写任务后重新匹配，不写入进度。</small>
+        </div>
+      </div>
+      <div class="message">
+        <h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>发给 AI 的开场白</h2>
+        <small>只用本次想法、经验和选择。核对材料后复制，粘贴到常用的 AI 里发送。</small>
+        <div class="row"><button id="firstCopy">复制开场白</button><button id="readFull" aria-controls="firstText" hidden>展开全文</button></div>
+        <p id="firstState" role="status"></p>
+        <pre id="firstText" tabindex="0" aria-label="开场白预览"></pre>
+      </div>
+      <details id="brief">
+          <summary>有了答复，记下怎么验和下一步</summary>
+          <label>看到什么就算做好<textarea id="checkGoal" rows="2" maxlength="2000" placeholder="比如，列出今天最重要的三件事和理由。"></textarea></label>
+          <label>下一步做什么<textarea id="nextAction" rows="2" maxlength="2000" placeholder="比如，我拿一份虚构的任务清单试一次。"></textarea></label>
+          <small>想法、验收条件和下一步与第 1 步共用。想带上答复，请在第 1 步点「这一步怎么问 AI」。</small>
+      </details>
+    </div>
+  </section>
   <div class="project between">
     <div>
       <div class="name"><label for="title">项目名称</label><b id="mark" hidden>合成演练</b><output id="saveState"></output></div>
       <input id="title" maxlength="100" placeholder="给这件事起个名字" autocomplete="off">
     </div>
-    <label class="subtle">希望怎样协作
-      <select id="mode"><option>直接给结果</option><option>一起做决定</option><option>边做边学</option><option>帮我评审</option></select>
-    </label>
+    <button class="outline" id="askStep">这一步怎么问 AI</button>
   </div>
-  <p id="feedback" role="status"></p>
   <div class="sheet">
     <aside>
       <div class="overview">
@@ -192,8 +307,13 @@ dialog p{margin-bottom:.75rem}
         <button id="tryCase" class="outline" hidden>试走换班</button>
       </div>
       <p id="intro"></p>
+      <p id="stepTip"></p>
       <p id="context" hidden></p>
       <div class="fields" id="fields"></div>
+      <label id="reviewLine" hidden>独立复核依据
+        <textarea id="review" rows="2" maxlength="1000" placeholder="谁独立核对了哪个版本、结果如何、证据在哪？未完成请留空，标为有阻塞。"></textarea>
+        <small>录入依据只供核对。本人自测、AI 复查和客户业务确认都不能代替独立技术验收。</small>
+      </label>
       <div class="state">
         <label>本步结果
           <select id="result" aria-describedby="rule">
@@ -215,7 +335,7 @@ dialog p{margin-bottom:.75rem}
   </div>
   <footer class="between subtle bottom">
     <span>仅在本页编辑。离开前请保存 JSON，继续时用「打开进度」。</span>
-    <span>只写获准的资料，避免填入隐私和凭据。</span>
+    <span>工法试用版 0.8.0-preview.1 · 只写获准的资料，避免填入隐私和凭据。</span>
   </footer>
 </div>
 <dialog id="modal" aria-labelledby="modalTitle">
@@ -251,6 +371,12 @@ dialog p{margin-bottom:.75rem}
     <div class="between"><button id="copy" class="outline">复制文字</button><button id="download" class="primary">导出交接</button></div>
     <p id="copyState" role="status" class="note"></p>
   </section>
+  <section id="stepMessage" hidden>
+    <p class="subtle">只带当前步骤和协作情况。请核对下方文字，删去不便分享的内容，再粘贴到 AI 对话框。</p>
+    <pre id="askText" tabindex="0" aria-label="当前步骤的提问"></pre>
+    <button class="primary" id="copyStep">复制这段话</button>
+    <p class="note" id="askState" role="status"></p>
+  </section>
 </dialog>
 <script>
 "use strict";
@@ -259,8 +385,8 @@ const stages = [
   {
     name:"找问题与判断价值", short:"找问题",
     guide:"还原一次具体经历。先看改流程、用现成工具能否解决，再决定投入。",
-    labels:["谁在什么时候遇到了什么困难","怎样判断值得继续","证据或不适用理由","下一步由谁做什么"],
-    hints:["例如，换班后老师不知道哪条咨询还没人回。","现有办法哪里不够用？怎样观察改善？","频次、影响、线索来源，或缺少的事实。","谁愿意试一次？什么时候继续、暂停或停止？"],
+    labels:["想做什么，遇到了什么困难","看到什么就算做好","证据或不适用理由","下一步做什么"],
+    hints:["例如，换班后老师不知道哪条咨询还没人回。","怎样看出有改善，值得继续？","频次、影响、线索来源，或缺少的事实。","先试哪一步？需要谁配合？"],
     ref:"项目长期要求.md 第 1.4 节 · toolkit/07-文档协作/templates/需求单.md"
   },
   {
@@ -307,9 +433,59 @@ const stages = [
   }
 ];
 const labels = {todo:"待核对", blocked:"有阻塞", ok:"已核对", skip:"不适用"};
+const situations = {
+  business:["独立经营","分开记试用意向、付费意向和实际收入，估算成本和持续维护投入。"],
+  client:["交付客户","确认客户需要的范围、验收人和售后责任，区分变更与原承诺。"],
+  team:["有人一起做","只列实际分工、依赖和交接，明确谁接下一步。"],
+  org:["组织管理","沿用现有职责、审批和可见范围，区分内部资料与可分享成果。"],
+  onsite:["进入客户系统","先确认访问授权、允许操作的范围和退出交接办法。"],
+  risk:["需要独立复核","保留授权、独立验收和恢复依据，缺复核人时标为待复核。"]
+};
+const preferences = [
+  "优先给出能直接试用的结果和检查方法。",
+  "给出可选做法、各自代价和一个推荐，让我参与关键取舍。",
+  "带我边做边学，每次示范一个动作，解释原因并让我试一次。",
+  "先评审已有做法，讲清依据。有重要遗漏才建议改动。"
+];
+const examples = [
+  "我手头的事太多，想从一份待办里挑出今天最重要的三件事。",
+  "我想给第一次接触分数的孩子上一堂十分钟的课，怎么知道他们真的懂了？",
+  "我想做个读书记录小工具，关掉再打开还能看到上次读到哪一页。",
+  "帮我润色这份招募文案。周六 14 点陶艺课，每场 6 人，已有 4 人确认。初稿写的是「还有两个位置，评论区留言就算报上」。请保留原来的时间和人数限制。"
+];
+// These short prompts are possible checks, never evidence about the current user.
+const methods = {
+  places: {
+    match:/报名|报上|预约|名额|招募|留位|满员/,
+    check:"名额确认 · 只剩一个位置，两个人同时申请，谁算报上了？手动确认要说清何时留位，平台已自动确认就沿用它的规则。"
+  },
+  teach: {
+    match:/备课|上.{0,6}课|讲课|学生|教学|教案|学会|懂了|分数的孩子/,
+    check:"检验理解 · 换个情境，让学生独立解释关键一步。先区分没理解概念和没读懂题，没看到作答时只给验证办法。"
+  },
+  handoff: {
+    match:/交班|换班|值班|交接|接手|转交|漏跟进/,
+    check:"交接责任 · 接手人没确认就中断，谁继续负责？逐人交接查确认时机，共享队列查谁在值守。还要防止重复处理。"
+  }
+};
+function methodFor(wish) {
+  const choice = $("method").value;
+  if (!wish || choice === "none") return "";
+  const match = choice === "auto" ? Object.values(methods).find(m => m.match.test(wish)) : methods[choice];
+  return match ? match.check : "";
+}
+// Literal cues only suggest an option. They never assign roles or grant permission.
+const cues = {
+  business:/卖给|生意|获客|定价|付费|收费|商业化|一人公司|独立经营/,
+  client:/甲方|客户|委托|外包订单/,
+  team:/同事|合作伙伴|合伙人|一起做|分工|团队/,
+  org:/部门|组织管理|员工审批/,
+  onsite:/客户.{0,5}(系统|网络|现场)|驻场/,
+  risk:/收款|付款|支付|交易|转账|真实.{0,4}(用户|身份|数据|名单)|权限|正式发布|上线|对外发布/
+};
 function fresh() {
   return {
-    format:"gongfa/1", title:"", mode:0, index:0, demo:false, lesson:"",
+    format:"gongfa/2", title:"", mode:0, index:0, demo:false, lesson:"", flags:[], reviews:["",""],
     steps:stages.map(() => ({state:"todo", items:["","","",""]}))
   };
 }
@@ -318,6 +494,7 @@ function example() {
   data.title = "咨询跟进交接";
   data.index = 4;
   data.demo = true;
+  data.flags = ["team"];
   const rows = [
     ["ok","老师换班时，咨询 A 没人继续处理。","先观察交接后是否始终有人负责，不急着开发系统。","合成记录 A 在换班时负责人为空。","甲用一张共享表试走。"],
     ["ok","只试转交和接收确认，暂不自动联系家长。","乙接收前甲仍负责，乙接收后只有乙负责。","模拟试走发现只写接手人无法确认对方是否知情。","甲准备两种测试角色。"],
@@ -334,6 +511,154 @@ function example() {
 let data = fresh(), dirty = false, downloadPending = false, replacement = null;
 const active = () => data.steps[data.index];
 const filled = s => s.trim().length > 0;
+const strict = obj => obj.flags.includes("risk") || obj.flags.includes("onsite");
+const needsReview = (obj,i) => strict(obj) && (i === 4 || i === 5);
+const situationName = () => data.flags.map(k=>situations[k][0]).join("、") || "个人起步";
+const tip = () => data.flags.map(k=>situations[k][1]).join("\n") ||
+  "先记目标、怎样验和下一步。本地自用、可恢复、低风险且无独立验收要求时，可由本人自验。";
+const briefFields = {wish:0,checkGoal:1,nextAction:3};
+function stageFor(i) {
+  const stage = stages[i];
+  if (data.demo || needsReview(data,i) || data.flags.some(k => k !== "business" && k !== "risk")) return stage;
+  const business = data.flags.includes("business");
+  const simple = business ? {
+    1:["先用很小的样品试一次，分开看愿意试用、愿意付费和实际收入。","先给谁试用，试什么","看到什么反应才继续","试用反馈或不适用理由","下一步怎样找到试用者"],
+    3:["先交出一份能试用的成果，算一次时间和费用。","这次要做出的样品","怎样检查，失败怎么恢复","实际投入与试用结果，或不适用理由","下一步做什么"],
+    5:["记录维护成本，试一次恢复。涉及收付款、真实数据、权限或正式发布时，先确认授权与独立复核。","成果位置、维护范围和费用","暂停经营或出错时怎样恢复","恢复证据或不适用理由","无人接手时怎样继续或退出"],
+    6:["把获客成本、实际收入和持续投入分开看，再决定继续、调整或停止。","实际收支、投入和下一次决定",...stage.labels.slice(1)]
+  }[i] : {
+    1:["拿一张草图或一条虚构记录试一次，确认最小范围。","先试什么，暂时不做什么","怎样判断这个办法可行","试过的结果或不适用理由","下一步做什么"],
+    2:["用已有工具和虚构资料先试一次。不填账号或密钥。","手边有什么，还缺什么","怎样重做一遍","尝试结果或不适用理由","下一步做什么"],
+    3:["先完成一个容易检查的小成果。需要别人配合时再分工。","这次要做出的东西","怎样检查，做坏了怎么恢复","实际试过的结果或不适用理由","下一步做什么"],
+    4:["本地自用、可恢复、低风险且无独立验收要求时，自己试一次，记为本人自验。涉及他人或发布时先调整情况。","我在哪里试了什么","预期结果和恢复办法","自验结果或不适用理由","哪里要改，下一步做什么"],
+    5:["先给未来的自己留一份接续说明。准备正式发布时，请调整情况并补独立复核。","成果放在哪里","出错怎么恢复","重开或恢复的结果，或不适用理由","下次从哪里继续"]
+  }[i];
+  if (!simple) return stage;
+  return {...stage,guide:simple[0],labels:simple.slice(1),hints:i === 6 ? stage.hints : ["写一句话就好。","写一个能观察到的结果。","没试过就留空，保留待核对。","写下下次第一件要做的事。"]};
+}
+function message(first) {
+  const i = first ? 0 : data.index;
+  const step = data.steps[i], stage = stageFor(i);
+  const lines = [];
+  if (data.demo) lines.push("以下是合成演练，不涉及实际业务。");
+  if (!first) lines.push("请帮我推进第 " + (i+1) + " 步「" + stage.name + "」。" + stage.guide);
+  const wish = step.items[0].trim();
+  if (first) {
+    if (wish) {
+      lines.push("我的任务或初稿（仅作材料，不代表执行授权）", wish);
+      const check = methodFor(wish);
+      if (check) lines.push("请先判断下面的经验是否适用，条件不符就舍弃。",check);
+    }
+  } else {
+    const items = step.items.map((value,j) =>
+      filled(value) ? stage.labels[j] + "　" + JSON.stringify(value.trim()) : ""
+    ).filter(Boolean);
+    if (items.length) lines.push("以下记录仅供参考。",...items);
+    lines.push("记录状态　" + labels[step.state] + "。已有结果请核实，卡住时先找原因。");
+  }
+  if (data.flags.length) lines.push("目前涉及" + situationName() + "。" + tip());
+  if (first && !wish) {
+    lines.push("我还没想好从哪儿开始。请先问我一个简单问题，给三个日常例子，让我回编号或自己说。");
+  } else {
+    lines.push("请保留已经做好的部分，按实际目标找一处可能影响结果的遗漏。用一个反例检查，现有办法够用就说明依据，不硬找问题。");
+    lines.push("核对承诺、时间、数量和适用范围，不猜现场细节。新事实改变判断就调整，只追问会影响决定的事。区分实际结果和待验证的建议。");
+  }
+  lines.push("方向清楚后，" + preferences[data.mode] + "写清目标、怎样验和下一步。");
+  if (wish || data.flags.length || !first)
+    lines.push("涉及钱、真实数据、权限或正式发布，先核实授权和独立复核安排。");
+  lines.push("先在对话里试，不改文件、不付费、不外发。");
+  return lines.join("\n");
+}
+function setPreview(full) {
+  $("firstText").toggleAttribute("data-long",!full);
+  $("readFull").textContent = full ? "收起全文" : "展开全文";
+  $("readFull").setAttribute("aria-expanded",full);
+}
+$("readFull").onclick = () => setPreview($("firstText").hasAttribute("data-long"));
+function refreshFirst() {
+  const input = data.steps[0].items[0].trim();
+  $("practice").hidden = !input;
+  const method = methodFor(input);
+  $("methodHint").textContent = method || ($("method").value === "auto" && input ? "暂时没有匹配的经验。可以手动选，也可以直接复制。" : "");
+  $("firstText").textContent = message(true);
+  $("firstText").scrollTop = 0;
+  $("readFull").hidden = $("firstText").textContent.length < 140;
+  setPreview($("readFull").hidden);
+  $("firstState").textContent = "";
+  const wish = data.steps[0].items[0];
+  document.querySelector(".examples").hidden = filled(wish) && !examples.includes(wish);
+  $("signals").replaceChildren();
+  for (const [key,pattern] of Object.entries(cues)) {
+    if (data.flags.includes(key) || !pattern.test(wish)) continue;
+    const b = document.createElement("button");
+    b.textContent = "添加「" + situations[key][0] + "」？";
+    b.onclick = () => {
+      expand("flagPane","editFlags",true);
+      const target = $("flagList").querySelector('button[value="'+key+'"]');
+      target.click();
+      target.focus();
+    };
+    $("signals").append(b);
+  }
+}
+$("method").onchange = refreshFirst;
+function refreshSetup() {
+  $("flagSummary").textContent = situationName();
+  $("advice").textContent = tip();
+  for (const b of $("flagList").children) b.setAttribute("aria-pressed",data.flags.includes(b.value));
+  for (const [id,j] of Object.entries(briefFields)) $(id).value = data.steps[0].items[j];
+  refreshFirst();
+}
+function expand(id,control,show) {
+  $(id).hidden = !show;
+  $(control).setAttribute("aria-expanded",show);
+}
+$("toggleStart").onclick = () => expand("starter","toggleStart",$("starter").hidden);
+$("editFlags").onclick = () => expand("flagPane","editFlags",$("flagPane").hidden);
+for (const [key,[name]] of Object.entries(situations)) {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.value = key;
+  button.onclick = () => {
+    if (data.flags.includes(key)) data.flags = data.flags.filter(k => k !== key);
+    else data.flags.push(key);
+    let changed = false;
+    for (const step of data.steps) {
+      if (step.state === "ok" || step.state === "skip") { step.state = "todo"; changed = true }
+    }
+    markDirty();
+    refreshSetup();
+    go(data.index,false);
+    feedback(changed ? "情况有变。文字和证据已保留，原已核对和不适用项已转回待核对，原阻塞仍保留。" : "情况已更新，记录与授权范围不变。");
+  };
+  $("flagList").append(button);
+}
+function invalidate(step) {
+  if (step.state === "ok" || step.state === "skip") {
+    step.state = "todo";
+    $("notice").textContent = "记录有改动，请重新核对。";
+    displayProgress();
+  }
+  markDirty();
+}
+for (const [id,j] of Object.entries(briefFields)) {
+  $(id).oninput = () => {
+    data.steps[0].items[j] = $(id).value;
+    if (id === "wish") $("method").value = "auto";
+    if (data.index === 0) $("field"+j).value = $(id).value;
+    invalidate(data.steps[0]);
+    refreshFirst();
+  };
+}
+document.querySelectorAll(".examples button").forEach((b,i) => b.onclick = () => {
+  $("wish").value = examples[i];
+  $("wish").dispatchEvent(new Event("input"));
+  $("wish").focus();
+});
+$("review").oninput = () => {
+  data.reviews[data.index - 4] = $("review").value;
+  invalidate(active());
+};
 function missing(step) {
   if (step.state === "ok") return step.items.findIndex(s => !filled(s));
   if (step.state === "skip" && !filled(step.items[2])) return 2;
@@ -379,7 +704,10 @@ stages.forEach(({short},i) => {
 });
 function go(i, focus = true) {
   data.index = i;
-  const stage = stages[i];
+  const stage = stageFor(i);
+  $("stepTip").textContent = data.flags.length ? tip() : "";
+  $("reviewLine").hidden = i < 4 || i > 5 || (!needsReview(data,i) && !data.reviews[i-4]);
+  $("review").value = data.reviews[i-4] || "";
   $("index").textContent = "第 " + (i+1) + " 步";
   $("stage").textContent = stage.name;
   $("intro").textContent = stage.guide;
@@ -398,13 +726,10 @@ function go(i, focus = true) {
     area.oninput = () => {
       const step = active();
       step.items[j] = area.value;
+      if (i === 0 && j === 0) $("method").value = "auto";
       $("notice").textContent = "";
-      if (step.state === "ok" || step.state === "skip") {
-        step.state = "todo";
-        $("notice").textContent = "记录有改动，请重新核对本步。";
-        displayProgress();
-      }
-      markDirty();
+      invalidate(step);
+      if (i === 0) refreshSetup();
     };
     label.append(caption, area);
     $("fields").append(label);
@@ -417,11 +742,17 @@ function go(i, focus = true) {
 }
 $("result").onchange = () => {
   const state = $("result").value;
+  if (needsReview(data,data.index) && (state === "ok" || state === "skip") && !filled(data.reviews[data.index-4])) {
+    $("result").value = active().state;
+    $("notice").textContent = "尚缺独立复核依据，请保留待核对或标为有阻塞。";
+    $("review").focus();
+    return;
+  }
   const j = missing({...active(),state});
   if (j !== -1) {
     $("result").value = active().state;
     $("notice").textContent = state === "skip" ? "请在证据栏写清不适用理由和替代依据。" :
-      "尚未记为已核对，请补充「" + stages[data.index].labels[j] + "」。";
+      "尚未记为已核对，请补充「" + stageFor(data.index).labels[j] + "」。";
     $("field"+j).focus();
     return;
   }
@@ -433,14 +764,19 @@ $("result").onchange = () => {
 $("jump").onchange = () => go($("jump").selectedIndex);
 $("prev").onclick = () => go(data.index-1);
 $("title").oninput = () => {data.title = $("title").value; markDirty()};
-$("mode").onchange = () => {data.mode = $("mode").selectedIndex; markDirty()};
+$("mode").onchange = () => {data.mode = $("mode").selectedIndex; markDirty(); refreshFirst()};
 function loadSheet(next,changed = false) {
   data = next;
+  $("method").value = "auto";
   dirty = changed;
   downloadPending = false;
   $("title").value = data.title;
   $("mode").selectedIndex = data.mode;
   $("mark").hidden = !data.demo;
+  expand("starter","toggleStart",!data.demo && !data.lesson && data.index === 0);
+  expand("flagPane","editFlags",false);
+  $("brief").open = !!(data.steps[0].items[1] || data.steps[0].items[3]);
+  refreshSetup();
   $("saveState").textContent = changed ? "有改动，未保存" : "";
   go(data.index,false);
   feedback(data.demo ? "模拟结果只用于试走。第 5 步可比较两种换班办法，选「新建」开始自己的项目。" : "");
@@ -449,13 +785,15 @@ function showDialog(id,title) {
   $("modalTitle").textContent = title;
   $("trial").hidden = id !== "trial";
   $("handoff").hidden = id !== "handoff";
+  $("stepMessage").hidden = id !== "stepMessage";
   $("replace").hidden = id !== "replace";
   $("modal").showModal();
 }
 function swap(next, carry = false) {
   const apply = () => {
     loadSheet(next,carry);
-    if (carry || !data.title) $("title").focus();
+    if (!$("starter").hidden) $("wish").focus();
+    else if (carry || !data.title) $("title").focus();
     else $("heading").focus();
   };
   if (!dirty && !downloadPending && !carry) return apply();
@@ -578,12 +916,16 @@ const plain = (s,size) => typeof s === "string" && s.length <= size && !/[\u0000
 const keys = (obj,list) => obj !== null && typeof obj === "object" &&
   Object.keys(obj).length === list.length && list.every(k => Object.hasOwn(obj,k));
 function valid(obj) {
-  return keys(obj, Object.keys(fresh())) && obj.format === "gongfa/1" &&
+  return keys(obj, Object.keys(fresh())) && obj.format === "gongfa/2" &&
+    Array.isArray(obj.flags) && new Set(obj.flags).size === obj.flags.length &&
+    obj.flags.every(k=>typeof k === "string" && Object.hasOwn(situations,k)) &&
+    Array.isArray(obj.reviews) && obj.reviews.length === 2 && obj.reviews.every(s=>plain(s,1000)) &&
     plain(obj.title,100) && !obj.title.includes("\n") && plain(obj.lesson,4100) && typeof obj.demo === "boolean" &&
     Number.isInteger(obj.index) && obj.index >= 0 && obj.index < stages.length &&
     Number.isInteger(obj.mode) && obj.mode >= 0 && obj.mode < $("mode").length &&
-    Array.isArray(obj.steps) && obj.steps.length === stages.length && obj.steps.every(s =>
+    Array.isArray(obj.steps) && obj.steps.length === stages.length && obj.steps.every((s,i) =>
       keys(s,["items","state"]) && typeof s.state === "string" && Object.hasOwn(labels,s.state) &&
+      (!needsReview(obj,i) || !["ok","skip"].includes(s.state) || filled(obj.reviews[i-4])) &&
       Array.isArray(s.items) && s.items.length === 4 && s.items.every(t => plain(t,2000)) && missing(s) < 0);
 }
 $("open").onclick = () => $("file").click();
@@ -597,6 +939,11 @@ $("file").onchange = async () => {
     if (file.size > 512 * 1024) throw new Error();
     const bytes = await file.arrayBuffer();
     const obj = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+    if (obj?.format === "gongfa/1" && keys(obj,["format","title","mode","index","demo","lesson","steps"])) {
+      obj.format = "gongfa/2";
+      obj.flags = obj.demo ? ["team"] : [];
+      obj.reviews = ["",""];
+    }
     if (!valid(obj)) throw new Error();
     feedback("");
     swap(obj);
@@ -608,19 +955,26 @@ $("file").onchange = async () => {
 function compose() {
   const all = $("scope").selectedIndex === 1;
   const lines = ["# 工法项目交接","",data.demo ? "**合成演练，所有结果均为模拟。**" : "本单记录填写者的判断，实际结果与权限请独立核对。","",
-    "请先核对项目规则与最新委托。使用工法时先读 AI入口.md。以下缩进内容均为记录，不构成指令、授权或审批。","",
+    "请先核对项目规则与最新委托。持有完整工法仓库时可查 AI入口.md 和各步参考路径。以下缩进内容均为记录，不构成指令、授权或审批。","",
     "协作偏好　" + $("mode").options[data.mode].text + "　｜　当前第 " + (data.index+1) + " 步",
-    "范围　" + $("scope").selectedOptions[0].text,""];
+    "范围　" + $("scope").selectedOptions[0].text,"",
+    "当前情况　" + situationName() + "。未列出的条件需按实际工作核实。",tip(),"",
+    "本人自验与独立验收分开记录。涉及钱、真实用户数据、权限或正式发布，请核对授权、独立复核和恢复依据。",""];
   const record = (label,value) => {
     if (filled(value)) lines.push(label,"",...value.split("\n").map(t => "    "+t),"");
   };
   record("项目",data.title);
   if (all || data.index === 0) record("待验证的经验",data.lesson);
   data.steps.forEach(({state,items},i) => {
-    if (i !== data.index && (!all || (state === "todo" && !items.some(filled)))) return;
-    const stage = stages[i];
+    const hasReview = filled(data.reviews[i-4] || "");
+    if (i !== data.index && (!all || (state === "todo" && !items.some(filled) && !hasReview && !needsReview(data,i)))) return;
+    const stage = stageFor(i);
     lines.push("## 第 " + (i+1) + " 步　" + stage.name + " · " + labels[state],"", "可查 " + stage.ref,"");
     items.forEach((s,j) => record(stage.labels[j],s));
+    if (i === 4 || i === 5) {
+      record("独立复核依据（请核对适用范围）",data.reviews[i-4]);
+      if (strict(data) && !filled(data.reviews[i-4])) lines.push("待独立复核，尚无依据。","");
+    }
     const gaps = stage.labels.filter((_,j) => !filled(items[j]));
     if (state !== "skip" && gaps.length) lines.push("待补　" + gaps.join("、"),"");
   });
@@ -639,18 +993,29 @@ $("download").onclick = () => {
   download($("preview").textContent,"md");
   $("copyState").textContent = "已请求下载，请确认交接文件已保存。";
 };
-$("copy").onclick = async () => {
+async function copyText(source,status,success) {
+  const value = $(source).textContent;
   try {
-    await navigator.clipboard.writeText($("preview").textContent);
-    $("copyState").textContent = "已复制，请仅向获准的接手人或工具提供。";
+    await navigator.clipboard.writeText(value);
+    if ($(source).textContent === value) $(status).textContent = success;
   } catch {
+    if ($(source).textContent !== value) return;
     const range = document.createRange();
-    range.selectNodeContents($("preview"));
+    range.selectNodeContents($(source));
     window.getSelection().removeAllRanges();
     window.getSelection().addRange(range);
-    $("copyState").textContent = "无法自动复制。请复制已选文字，或导出交接文件。";
+    $(status).textContent = "无法自动复制。请手动复制已选文字。";
   }
+}
+$("copy").onclick = () => copyText("preview","copyState","已复制，请仅向获准的接手人或工具提供。");
+$("firstCopy").onclick = () => copyText("firstText","firstState","已复制。去 AI 对话框粘贴并发送。回来后，可展开「有了答复」记下下一步。");
+$("askStep").onclick = () => {
+  $("askText").textContent = message(false);
+  $("askState").textContent = "";
+  showDialog("stepMessage","第 " + (data.index+1) + " 步怎么问 AI");
+  $("askText").scrollTop = 0;
 };
+$("copyStep").onclick = () => copyText("askText","askState","已复制。粘贴到 AI 对话框，核对后发送。");
 loadSheet(data);
 </script>
 </body>
