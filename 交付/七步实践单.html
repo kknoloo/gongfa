@@ -571,7 +571,7 @@ function save() {
 $("save").onclick = save;
 $("keep").onclick = () => { $("modal").close(); save() };
 window.addEventListener("beforeunload",event => {
-  if (dirty) { event.preventDefault(); event.returnValue = true }
+  if (dirty || downloadPending) { event.preventDefault(); event.returnValue = true }
 });
 
 const plain = (s,size) => typeof s === "string" && s.length <= size && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(s);
