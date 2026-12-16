@@ -1,4 +1,4 @@
 interface:
   display_name: "专业工法提炼"
-  short_description: "从真实项目提炼判断依据、反例与复测方法，按已有工法提出融合草案"
-  default_prompt: "用 $gongfa-distill 从本次项目提炼一项专业工法，先给草案和融合建议。"
+  short_description: "从一次经历或项目中提炼专业判断，找出例外，设计新案例验证方法"
+  default_prompt: "用 $gongfa-distill 帮我从这段经历中提炼一次关键判断，先给草案和验证办法。"
