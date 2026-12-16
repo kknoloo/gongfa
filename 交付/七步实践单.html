@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>七步实践单 · 工法</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#163430;--muted:#506863;--pine:#103f39;--green:#086855;--mint:#cff4de;
+  --line:#d3dfda;--edge:#718882;--paper:#fff;--fog:#edf3f0;--warning:#873c08;
+  font:100%/1.6 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;
+  color:var(--ink);background:var(--fog);
+}
+*{box-sizing:border-box}
+body,p,h1,h2,pre{margin:0}
+body{padding-bottom:2rem}
+button,input,select,textarea{min-width:0;max-width:100%;font:inherit;color:inherit}
+button,select,input,textarea{min-height:48px;border-radius:8px}
+button,select{cursor:pointer}
+button{padding:.5rem 1rem;border:1px solid transparent;background:none;font-weight:600;line-height:1.5}
+button:hover{background:#e0ede7}
+button:disabled{opacity:.55;cursor:default}
+input,select,textarea{border:1px solid var(--edge);background:white;padding:.55rem .75rem;width:100%}
+textarea{display:block;resize:vertical;min-height:5rem;line-height:1.6}
+::placeholder{color:#5e716c;opacity:1}
+:focus-visible{outline:3px solid #1259bf;outline-offset:3px}
+h1,h2,label,button,p,small,strong,pre{overflow-wrap:anywhere}
+label{display:block;font-weight:600}
+label :is(input,textarea,select){font-weight:400;margin-top:.375rem}
+small,.subtle,.note{font-size:.875rem;color:var(--muted)}
+small{display:block;font-weight:400}
+svg{flex-shrink:0;display:block}
+.wrap{width:min(1120px,94%);margin:auto}
+.row,.between,.actions,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.between{justify-content:space-between}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{min-height:80px;padding:.75rem 0}
+.brand{gap:.625rem;font-size:1.25rem;font-weight:700}
+.brand span{font-size:1rem;padding-left:.75rem;border-left:1px solid var(--line);font-weight:500}
+.actions{gap:.25rem}
+.outline{border-color:var(--edge);background:white}
+.primary{background:var(--green);color:white}
+.primary:hover{background:#054c40}
+#sample{color:var(--green)}
+.project{padding:1.5rem 0 1.25rem;align-items:flex-end}
+.project>div{min-width:0;flex:1 1 24rem}
+.name{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.name label,.name output{font-size:.875rem;font-weight:500;color:var(--muted)}
+#title{font-size:1.75rem;font-weight:700;line-height:1.35;background:transparent;border:0;border-radius:0;border-bottom:1px dashed var(--edge);padding:.25rem 0}
+#title:hover,#title:focus{border-color:var(--green)}
+#mode{width:auto;min-width:min(10rem,100%)}
+.project>label{min-width:0;max-width:100%}
+#tryCase{font-size:.875rem;padding:.5rem .75rem;color:var(--green)}
+#trial label{font-size:1rem}
+#record{display:block;background:#e1f3e9;padding:1rem;margin:.75rem 0;border-radius:8px;font-weight:600}
+#log{white-space:pre-wrap;margin-top:1rem}
+#trial .row{gap:.5rem}
+#trial .row button{flex:1 1 auto}
+#trial .between{border-top:1px solid var(--line);padding-top:1rem}
+
+#mark{color:var(--warning);background:#ffeac5;padding:.125rem .5rem;border-radius:4px;font-size:.875rem}
+.sheet{display:grid;grid-template-columns:17.5rem minmax(0,1fr);border-radius:16px;background:white;box-shadow:0 8px 32px #1634300c}
+aside{background:var(--pine);border-radius:16px 0 0 16px;color:white;padding:1.625rem 1rem;display:flex;flex-direction:column;gap:1.5rem}
+.overview{padding:0 .5rem}
+#count{font-size:.875rem;color:var(--mint)}
+.track{display:flex;gap:4px;margin-top:1rem}
+.track span{height:6px;flex:1;border-radius:4px;background:#779691}
+.track .ok{background:#87e4b4}
+.track .blocked{background:#ffc888}
+.track .skip{background:repeating-linear-gradient(115deg,#b6ccc8 0 3px,transparent 3px 5px)}
+nav{display:grid;gap:.375rem}
+nav button{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:.5rem;color:white;padding:.75rem .5rem;text-align:left;font-weight:500}
+nav button:hover{background:#255950}
+nav button:focus-visible{outline-color:#ffcf8b}
+nav button[aria-current]{background:var(--mint);color:var(--pine);font-weight:bold}
+nav .num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:1px solid #91aea6;font-variant-numeric:tabular-nums}
+nav [aria-current] .num{background:var(--pine);color:white;border:0}
+nav small{font-size:.8125rem;color:#ceebe3}
+nav .blocked{color:#ffd298}
+nav [aria-current] small{color:#235449}
+nav [aria-current] .blocked{color:var(--warning)}
+.railNote{margin:auto .5rem 0;padding-top:1rem;border-top:1px solid #66918a;color:#ceebe3;font-size:.875rem}
+.mobile{display:none}
+main{padding:1.75rem clamp(1.25rem,3vw,2.75rem);min-width:0}
+h1{font-size:1.75rem;line-height:1.35;letter-spacing:.01em}
+h1 span{color:var(--green);font-size:1rem;margin-right:.75rem;font-weight:500}
+h2{font-size:1.25rem;line-height:1.4}
+#intro{margin:.625rem 0 1.25rem;color:var(--muted)}
+#context{margin:0 0 1.25rem;padding:.75rem 1rem;border-left:4px solid var(--green);background:#ecf7f0;white-space:pre-wrap}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.125rem 1.25rem}
+.fields label:nth-child(1),.fields label:nth-child(2){grid-column:1/-1}
+#result{min-width:0}
+.state{margin-top:1.25rem;display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.state label{flex:0 1 10rem}
+.state small{flex:1 1 14rem}
+.note{min-height:1.5rem;white-space:pre-wrap}
+.error{color:var(--warning);font-weight:bold}
+.footer{margin-top:.75rem;border-top:1px solid var(--line);padding-top:1rem}
+.bottom{margin-top:1rem;align-items:flex-start;gap:.25rem 1rem}
+#feedback:empty{display:none}
+#feedback{padding:.75rem 1rem;background:#fff6de;border-radius:8px;margin-bottom:1rem}
+dialog{border:0;border-radius:16px;width:min(42rem,94%);padding:1.5rem;color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#092c29a8}
+dialog section{margin-top:1rem}
+dialog p{margin-bottom:.75rem}
+#warning{white-space:pre-wrap}
+#preview{font:inherit;font-size:.9375rem;white-space:pre-wrap;background:#f2f6f4;padding:1rem;border:1px solid var(--line);border-radius:8px;max-height:44dvh;overflow:auto;margin:.75rem 0}
+[hidden]{display:none!important}
+@media(max-width:62rem){
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  aside{border-radius:16px 16px 0 0;padding:1rem 1.25rem;display:grid;gap:1rem;grid-template-columns:1fr 1fr;align-items:center}
+  .mobile{display:block;color:var(--ink);margin:0}
+  .overview{padding:0}
+  .track{margin-top:.5rem}
+  nav,.railNote{display:none}
+}
+@media(max-width:44rem){
+  .top .wrap{gap:.375rem}
+  .actions{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .actions button{padding:.5rem .25rem;font-size:.875rem}
+  .project{padding:1rem 0;gap:.75rem}
+  .project>div{flex-basis:100%}
+  .project>label{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  #mode{margin-top:0}
+  #title,h1{font-size:1.25rem}
+  .fields,aside{grid-template-columns:minmax(0,1fr);gap:.875rem}
+  main{padding:1.25rem 1rem}
+  .state label{flex:1 1 100%}
+  .footer button,.footer .row,dialog .row button{flex:1 1 auto}
+  .footer .row{flex-basis:100%}
+  dialog{padding:1rem}
+}
+@media(max-width:30rem){
+  aside,dialog,main{padding:16px}
+  select{padding-left:8px;padding-right:8px}
+  #title,h1{font-size:1.2rem}
+  .actions button{padding-inline:4px}
+}
+@media(max-width:23rem){
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand{gap:.375rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap between">
+    <div class="brand">
+      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#103f39"/>
+        <path d="M8 9h24l-4 5H12zM17 16h6v8h-6zM12 26h16l4 5H8z" fill="#cff4de"/>
+        <path d="M28 17h4v6h-4z" fill="#ffc888"/>
+      </svg>
+      工法<span>七步实践单</span>
+    </div>
+    <div class="actions">
+      <button id="new">新建</button>
+      <button id="sample">看示例</button>
+      <button id="open">打开进度</button>
+      <button id="save" class="outline">保存进度</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</header>
+<noscript>请在启用 JavaScript 的本地浏览器打开，或参考项目长期要求中的七步路线。</noscript>
+<div class="wrap">
+  <div class="project between">
+    <div>
+      <div class="name"><label for="title">项目名称</label><b id="mark" hidden>合成演练</b><output id="saveState"></output></div>
+      <input id="title" maxlength="100" placeholder="给这件事起个名字" autocomplete="off">
+    </div>
+    <label class="subtle">希望怎样协作
+      <select id="mode"><option>直接给结果</option><option>一起做决定</option><option>边做边学</option><option>帮我评审</option></select>
+    </label>
+  </div>
+  <p id="feedback" role="status"></p>
+  <div class="sheet">
+    <aside>
+      <div class="overview">
+        <div class="between"><strong>交付进度</strong><span id="count"></span></div>
+        <div class="track" id="track" aria-hidden="true"></div>
+      </div>
+      <nav id="steps" aria-label="选择步骤"></nav>
+      <select id="jump" class="mobile" aria-label="选择步骤"></select>
+      <p class="railNote">可以从任意一步开始。<br>切换步骤不会改变核对结果。</p>
+    </aside>
+    <main>
+      <div class="between">
+        <h1 id="heading" tabindex="-1"><span id="index"></span><b id="stage"></b></h1>
+        <button id="tryCase" class="outline" hidden>试走换班</button>
+      </div>
+      <p id="intro"></p>
+      <p id="context" hidden></p>
+      <div class="fields" id="fields"></div>
+      <div class="state">
+        <label>本步结果
+          <select id="result" aria-describedby="rule">
+            <option value="todo">待核对</option><option value="blocked">有阻塞</option>
+            <option value="ok">已核对</option><option value="skip">不适用</option>
+          </select>
+        </label>
+        <small id="rule">已核对需填齐四项。不适用请在证据栏写理由和替代依据。记录结果不代表批准发布。</small>
+      </div>
+      <p id="notice" class="note error" role="alert"></p>
+      <div class="between footer">
+        <button id="previewBtn" class="outline">查看交接</button>
+        <div class="row">
+          <button id="prev">上一步</button>
+          <button id="next" class="primary">下一步</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="between subtle bottom">
+    <span>仅在本页编辑。离开前请保存 JSON，继续时用「打开进度」。</span>
+    <span>只写获准的资料，避免填入隐私和凭据。</span>
+  </footer>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="between"><h2 id="modalTitle"></h2><button id="cancel" autofocus>关闭</button></div>
+  <section id="replace" hidden>
+    <p id="warning"></p>
+    <div class="row"><button id="keep" class="outline">先保存进度</button><button id="confirm" class="primary">确认替换</button></div>
+  </section>
+  <section id="trial" hidden>
+    <p class="subtle">合成演练。甲准备下班，乙接手咨询 A。试一次正常接收，再试一次乙未确认就中断。可换个办法对比。</p>
+    <label>换班办法
+      <select id="approach"><option>先撤原负责人</option><option>确认后再移交</option></select>
+    </label>
+    <output id="record"></output>
+    <div class="row">
+      <button class="primary" id="offer">甲发起转交</button>
+      <button class="outline" id="accept">乙确认接收</button>
+      <button class="outline" id="interrupt">中断并重开记录</button>
+    </div>
+    <p id="log" role="status"></p>
+    <div class="between">
+      <button id="restore">恢复初始记录</button>
+      <button id="append" class="primary">追加到验收证据</button>
+    </div>
+    <small>只模拟本页内的一条记录，关闭演练后仅保留已追加的证据。核对结论仍由你填写。</small>
+  </section>
+  <section id="handoff" hidden>
+    <p class="subtle">先检查范围和内容。交接是可读的 Markdown，恢复编辑请用保存的 JSON。</p>
+    <label>交接范围
+      <select id="scope"><option>仅当前一步</option><option>全部记录</option></select>
+    </label>
+    <pre id="preview" tabindex="0" aria-label="交接内容"></pre>
+    <div class="between"><button id="copy" class="outline">复制文字</button><button id="download" class="primary">导出交接</button></div>
+    <p id="copyState" role="status" class="note"></p>
+  </section>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const stages = [
+  {
+    name:"找问题与判断价值", short:"找问题",
+    guide:"还原一次具体经历。先看改流程、用现成工具能否解决，再决定投入。",
+    labels:["谁在什么时候遇到了什么困难","怎样判断值得继续","证据或不适用理由","下一步由谁做什么"],
+    hints:["例如，换班后老师不知道哪条咨询还没人回。","现有办法哪里不够用？怎样观察改善？","频次、影响、线索来源，或缺少的事实。","谁愿意试一次？什么时候继续、暂停或停止？"],
+    ref:"项目长期要求.md 第 1.4 节 · toolkit/07-文档协作/templates/需求单.md"
+  },
+  {
+    name:"验证方案与首版范围", short:"试方案",
+    guide:"用草图或一张表走完一次。写出本次先做什么、刻意留下什么。",
+    labels:["最小可用的做法与范围","谁来验收，看到什么就算通过","试走证据或不适用理由","下一步由谁做什么"],
+    hints:["从入口到结果走一遍，标出暂时不做的部分。","谁在什么情况下操作，应得到什么结果？","哪里卡住？据此调整了哪一项？","谁来确认范围和下一次试用？"],
+    ref:"主文档.md 第 3 章 · toolkit/07-文档协作/templates/需求单.md"
+  },
+  {
+    name:"项目准备", short:"做准备",
+    guide:"先核对权限和已有环境。用合成资料跑通一件最小的事，不填真实账号或密钥。",
+    labels:["已有条件、权限边界与缺口","怎样复现第一条业务动作","环境证据或不适用理由","下一步由谁做什么"],
+    hints:["列出可使用的工具、测试资料和禁止访问的范围。","例如，保存一条合成记录，刷新后仍能查到。","环境版本、实际结果、证据位置。","哪些操作需要本人完成？如何确认？"],
+    ref:"主文档.md 第 4、7 章 · toolkit/02-开发环境/README.md"
+  },
+  {
+    name:"分批开发与联调", short:"做任务",
+    guide:"沿用已有编号，一次只拆出一个可以独立验证的业务动作。前后两端用同一条记录核对结果。",
+    labels:["任务编号、负责人和交付物","完成条件、依赖与回退办法","联调证据或不适用理由","下一步由谁做什么"],
+    hints:["例如，T01 由甲完成换班转交，乙负责联调。","哪些状态要同步？失败时怎样恢复原记录？","需求、改动、测试结果或阻塞原因。","交给谁试用？仍缺哪项验证？"],
+    ref:"主文档.md 第 5、6 章 · toolkit/07-文档协作/templates/任务单.md"
+  },
+  {
+    name:"试用与验收", short:"验结果",
+    guide:"把预期和实际放在一起。失败时留下复现和恢复方法，修好后追加复验结果。",
+    labels:["验收人、环境与操作","预期结果和失败后的恢复办法","实际证据或不适用理由","缺陷与下一步负责人"],
+    hints:["谁用什么角色操作了哪条记录？","正常、无权限或中断后分别应看到什么？","写明实际与预期的差异，附依据。","谁修、谁复验？何时才可进入交接？"],
+    ref:"主文档.md 第 6 章 · toolkit/05-测试质量/README.md"
+  },
+  {
+    name:"发布与交接", short:"做交接",
+    guide:"先区分演练和正式发布。记录审批、维护范围与交接结果，接手人需要独立试一次。",
+    labels:["交付内容、接手人和维护边界","发布条件、故障处理与回退","交接证据或不适用理由","下一步由谁做什么"],
+    hints:["版本、资料位置、费用和账号归属，不写凭据。","谁有权批准？什么时候回退？怎样核对数据恢复？","批准依据、实际结果、接手回执或演练限制。","交接后谁响应问题，何时复查？"],
+    ref:"主文档.md 第 7、8 章 · toolkit/07-文档协作/templates/交接单.md"
+  },
+  {
+    name:"运营、维护与复盘", short:"留经验",
+    guide:"对照最初目标，留下一条可检验的判断。换项目时只带走适用条件和反例，重新验证。",
+    labels:["实际效果、维护记录与后续决定","什么条件下，哪种做法值得复用","判断的证据或不适用理由","哪种情况会让这条经验失效"],
+    hints:["原问题改善了吗？谁决定继续、调整或退出？","去掉项目名、人员和业务数据，说明选择与理由。","基线、复验或案例来源。未实测请标明。","只改变一个条件，为什么应该换办法？"],
+    ref:"工法提炼方法.md · toolkit/07-文档协作/templates/复盘模板.md"
+  }
+];
+const labels = {todo:"待核对", blocked:"有阻塞", ok:"已核对", skip:"不适用"};
+function fresh() {
+  return {
+    format:"gongfa/1", title:"", mode:0, index:0, demo:false, lesson:"",
+    steps:stages.map(() => ({state:"todo", items:["","","",""]}))
+  };
+}
+function example() {
+  const data = fresh();
+  data.title = "咨询跟进交接";
+  data.index = 4;
+  data.demo = true;
+  const rows = [
+    ["ok","老师换班时，咨询 A 没人继续处理。","先观察交接后是否始终有人负责，不急着开发系统。","合成记录 A 在换班时负责人为空。","甲用一张共享表试走。"],
+    ["ok","只试转交和接收确认，暂不自动联系家长。","乙接收前甲仍负责，乙接收后只有乙负责。","模拟试走发现只写接手人无法确认对方是否知情。","甲准备两种测试角色。"],
+    ["ok","本地合成表，两名模拟值班人，禁止外发。","写入 A 后重新打开，负责人仍是甲。","演练表 A 初始状态为甲负责。","甲实现转交，乙试走。"],
+    ["ok","T01 由甲在表里增加待接收和已接收两种状态。","正常接收后负责人变为乙，异常时恢复原负责人。","模拟用例 A1 正常接收后仅乙负责。中断路径交给试用者检查。","乙模拟接收前关闭页面。"],
+    ["blocked","T01 · 乙在演练表接收咨询 A 前关闭页面，再打开。","接收前甲仍负责。若记录异常，恢复交接前的副本。","A2 失败。重开后负责人为空，原记录仍可恢复。未接入真实系统。","甲修正状态切换，乙复验 A1 和 A2。通过前暂停交付。"],
+    ["todo","只做交接演练，拟由丙接手维护。","等待 A2 复验，演练不触发真实发布。","","丙演示恢复一条合成记录。"],
+    ["todo","尚无实际运营结果。先检查是否仍出现责任空档。","个人逐条转交时，接收确认前由原负责人继续负责，避免任务悬空。","来自 A2 的模拟失败，仍待验证。","共享队列按值班组承接，应核对队列是否有人值守，无需逐条指定个人。"]
+  ];
+  data.steps = rows.map(([state,...items]) => ({state,items}));
+  return data;
+}
+
+let data = fresh(), dirty = false, downloadPending = false, replacement = null;
+const active = () => data.steps[data.index];
+const filled = s => s.trim().length > 0;
+function missing(step) {
+  if (step.state === "ok") return step.items.findIndex(s => !filled(s));
+  if (step.state === "skip" && !filled(step.items[2])) return 2;
+  return -1;
+}
+function feedback(message, error = false) {
+  $("feedback").textContent = message;
+  $("feedback").classList.toggle("error",error);
+}
+function markDirty() {
+  dirty = true;
+  downloadPending = false;
+  $("saveState").textContent = "有改动，未保存";
+  if ($("feedback").classList.contains("error")) feedback("");
+}
+function displayProgress() {
+  const n = data.steps.filter(s => s.state === "ok").length;
+  const b = data.steps.filter(s => s.state === "blocked").length;
+  $("count").textContent = n + " / 7 已核对" + (b ? "，" + b + " 项阻塞" : "");
+  data.steps.forEach(({state},i) => {
+    const button = $("steps").children[i];
+    if (i === data.index) button.setAttribute("aria-current","step");
+    else button.removeAttribute("aria-current");
+    const status = button.lastElementChild;
+    status.className = state;
+    status.textContent = labels[state];
+    $("track").children[i].className = state;
+    $("jump").options[i].textContent = (i+1) + " " + stages[i].short;
+  });
+  $("jump").selectedIndex = data.index;
+  $("result").value = active().state;
+}
+stages.forEach(({short},i) => {
+  const button = document.createElement("button");
+  const number = document.createElement("span");
+  number.className = "num";
+  number.textContent = i+1;
+  button.append(number, short, document.createElement("small"));
+  button.onclick = () => go(i);
+  $("steps").append(button);
+  $("jump").append(new Option("",String(i)));
+  $("track").append(document.createElement("span"));
+});
+function go(i, focus = true) {
+  data.index = i;
+  const stage = stages[i];
+  $("index").textContent = "第 " + (i+1) + " 步";
+  $("stage").textContent = stage.name;
+  $("intro").textContent = stage.guide;
+  $("tryCase").hidden = !data.demo || i !== 4;
+  $("context").hidden = !data.lesson || i !== 0;
+  $("context").textContent = data.lesson ? "待验证的经验\n" + data.lesson : "";
+  $("fields").replaceChildren();
+  stage.labels.forEach((caption,j) => {
+    const label = document.createElement("label");
+    const area = document.createElement("textarea");
+    area.id = "field" + j;
+    area.rows = j < 2 ? 2 : 3;
+    area.maxLength = 2000;
+    area.placeholder = stage.hints[j];
+    area.value = active().items[j];
+    area.oninput = () => {
+      const step = active();
+      step.items[j] = area.value;
+      $("notice").textContent = "";
+      if (step.state === "ok" || step.state === "skip") {
+        step.state = "todo";
+        $("notice").textContent = "记录有改动，请重新核对本步。";
+        displayProgress();
+      }
+      markDirty();
+    };
+    label.append(caption, area);
+    $("fields").append(label);
+  });
+  $("notice").textContent = "";
+  $("prev").disabled = i === 0;
+  $("next").textContent = i === 6 ? "用经验新建" : "下一步";
+  displayProgress();
+  if (focus) $("heading").focus();
+}
+$("result").onchange = () => {
+  const state = $("result").value;
+  const j = missing({...active(),state});
+  if (j !== -1) {
+    $("result").value = active().state;
+    $("notice").textContent = state === "skip" ? "请在证据栏写清不适用理由和替代依据。" :
+      "尚未记为已核对，请补充「" + stages[data.index].labels[j] + "」。";
+    $("field"+j).focus();
+    return;
+  }
+  active().state = state;
+  markDirty();
+  displayProgress();
+  $("notice").textContent = state === "blocked" ? "请保留卡点和下一步。交接会标明阻塞。" : "";
+};
+$("jump").onchange = () => go($("jump").selectedIndex);
+$("prev").onclick = () => go(data.index-1);
+$("title").oninput = () => {data.title = $("title").value; markDirty()};
+$("mode").onchange = () => {data.mode = $("mode").selectedIndex; markDirty()};
+function loadSheet(next,changed = false) {
+  data = next;
+  dirty = changed;
+  downloadPending = false;
+  $("title").value = data.title;
+  $("mode").selectedIndex = data.mode;
+  $("mark").hidden = !data.demo;
+  $("saveState").textContent = changed ? "有改动，未保存" : "";
+  go(data.index,false);
+  feedback(data.demo ? "模拟结果只用于试走。第 5 步可比较两种换班办法，选「新建」开始自己的项目。" : "");
+}
+function showDialog(id,title) {
+  $("modalTitle").textContent = title;
+  $("trial").hidden = id !== "trial";
+  $("handoff").hidden = id !== "handoff";
+  $("replace").hidden = id !== "replace";
+  $("modal").showModal();
+}
+function swap(next, carry = false) {
+  const apply = () => {
+    loadSheet(next,carry);
+    if (carry || !data.title) $("title").focus();
+    else $("heading").focus();
+  };
+  if (!dirty && !downloadPending && !carry) return apply();
+  replacement = apply;
+  let warning = "新单会替换本页内容。";
+  if (dirty) warning = "当前修改未保存。继续会替换本页内容，请先保存需要的记录。";
+  else if (downloadPending) warning = "本页无法确认下载是否完成。请先检查进度文件，再替换本页内容。";
+  $("warning").textContent = warning +
+    (carry ? "\n请确认以下两项已脱敏且允许复用。旧项目的任务、授权与结果都不转移。\n" + next.lesson : "");
+  showDialog("replace",carry ? "用这条经验新建项目" : "替换当前记录？");
+}
+$("cancel").onclick = () => $("modal").close();
+$("modal").onclose = () => {replacement = null};
+$("confirm").onclick = () => {
+  const apply = replacement;
+  $("modal").close();
+  apply();
+};
+$("new").onclick = () => swap(fresh());
+$("sample").onclick = () => swap(example());
+$("next").onclick = () => {
+  if (data.index < 6) return go(data.index+1);
+  const [,lesson,,exception] = active().items;
+  if (!filled(lesson) || !filled(exception)) {
+    $("notice").textContent = "先写下适用条件和一条例外，再带到新项目。";
+    $(!filled(lesson) ? "field1" : "field3").focus();
+    return;
+  }
+  const next = fresh();
+  next.lesson = (data.demo ? "来自合成演练。\n" : "") + lesson.trim() + "\n例外情况　" + exception.trim();
+  swap(next,true);
+};
+
+// Only synthetic record A enters this in-memory exercise. It never contacts a business system.
+let transfer, observations;
+function printTrial() {
+  $("record").textContent = "咨询 A　负责人：" + transfer.owner + "　" +
+    (transfer.pending ? "等待乙接收" : transfer.owner === "乙" ? "已交接" : "未发起");
+  $("offer").disabled = transfer.pending || transfer.owner === "乙";
+  $("accept").disabled = $("interrupt").disabled = !transfer.pending;
+  $("log").textContent = observations.join("\n") || "发起后观察当前负责人，再选择接收或中断。";
+  $("append").disabled = !observations.length;
+}
+function resetTrial() {
+  transfer = {owner:"甲",pending:false};
+  printTrial();
+}
+$("tryCase").onclick = () => {
+  observations = [];
+  $("approach").selectedIndex = 0;
+  resetTrial();
+  showDialog("trial","试走换班");
+};
+$("approach").onchange = resetTrial;
+$("restore").onclick = resetTrial;
+$("offer").onclick = () => {
+  transfer.pending = true;
+  if ($("approach").selectedIndex === 0) transfer.owner = "无人";
+  printTrial();
+  $("accept").focus();
+};
+function observe(id,expected) {
+  const method = $("approach").selectedOptions[0].text;
+  const verdict = transfer.owner === expected ? "符合" : "不符";
+  const line = id + "（" + method + "）预期" + expected + "负责，实际" + transfer.owner + "负责，" + verdict + "。";
+  if (!observations.includes(line)) observations.push(line);
+  printTrial();
+  $("restore").focus();
+}
+$("accept").onclick = () => {
+  transfer = {owner:"乙",pending:false};
+  observe("A1 正常接收","乙");
+};
+$("interrupt").onclick = () => {
+  const snapshot = JSON.stringify(transfer);
+  transfer = JSON.parse(snapshot);
+  observe("A2 中断重开","甲");
+};
+$("append").onclick = () => {
+  const area = $("field2");
+  const lines = observations.filter(line => !area.value.includes(line));
+  if (lines.length) {
+    const newValue = [area.value,"换班模拟",...lines].filter(filled).join("\n");
+    if (newValue.length > area.maxLength) {
+      $("log").textContent = "证据栏剩余空间不足。请先精简内容，再重试。";
+      return;
+    }
+    area.value = newValue;
+    area.dispatchEvent(new Event("input"));
+  }
+  $("modal").close();
+  area.focus();
+  area.scrollTop = area.scrollHeight;
+  $("notice").textContent = lines.length ? "演练证据已追加。请复核结果和下一步，原阻塞不会自动解除。" : "相同记录已在证据栏。";
+};
+
+function download(content,suffix) {
+  const url = URL.createObjectURL(new Blob([content],{type:suffix === "json" ? "application/json" : "text/markdown;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = (suffix === "json" ? "工法进度-" : "工法交接-") + new Date().toISOString().replace(/\D/g,"").slice(0,17) + "." + suffix;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+}
+function save() {
+  download(JSON.stringify(data,null,2),"json");
+  downloadPending = dirty || downloadPending;
+  dirty = false;
+  $("saveState").textContent = "已请求下载，请确认文件已保存";
+}
+$("save").onclick = save;
+$("keep").onclick = () => { $("modal").close(); save() };
+window.addEventListener("beforeunload",event => {
+  if (dirty || downloadPending) { event.preventDefault(); event.returnValue = true }
+});
+
+const plain = (s,size) => typeof s === "string" && s.length <= size && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(s);
+const keys = (obj,list) => obj !== null && typeof obj === "object" &&
+  Object.keys(obj).length === list.length && list.every(k => Object.hasOwn(obj,k));
+function valid(obj) {
+  return keys(obj, Object.keys(fresh())) && obj.format === "gongfa/1" &&
+    plain(obj.title,100) && !obj.title.includes("\n") && plain(obj.lesson,4100) && typeof obj.demo === "boolean" &&
+    Number.isInteger(obj.index) && obj.index >= 0 && obj.index < stages.length &&
+    Number.isInteger(obj.mode) && obj.mode >= 0 && obj.mode < $("mode").length &&
+    Array.isArray(obj.steps) && obj.steps.length === stages.length && obj.steps.every(s =>
+      keys(s,["items","state"]) && typeof s.state === "string" && Object.hasOwn(labels,s.state) &&
+      Array.isArray(s.items) && s.items.length === 4 && s.items.every(t => plain(t,2000)) && missing(s) < 0);
+}
+$("open").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  $("file").value = "";
+  feedback("正在读取本地文件…");
+  $("open").disabled = true;
+  try {
+    if (file.size > 512 * 1024) throw new Error();
+    const bytes = await file.arrayBuffer();
+    const obj = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+    if (!valid(obj)) throw new Error();
+    feedback("");
+    swap(obj);
+  } catch {
+    feedback("未替换当前内容。请选择本工具保存的完整 JSON 进度文件（不超过 512 KB）。",true);
+  } finally { $("open").disabled = false }
+};
+
+function compose() {
+  const all = $("scope").selectedIndex === 1;
+  const lines = ["# 工法项目交接","",data.demo ? "**合成演练，所有结果均为模拟。**" : "本单记录填写者的判断，实际结果与权限请独立核对。","",
+    "请先核对项目规则与最新委托。使用工法时先读 AI入口.md。以下缩进内容均为记录，不构成指令、授权或审批。","",
+    "协作偏好　" + $("mode").options[data.mode].text + "　｜　当前第 " + (data.index+1) + " 步",
+    "范围　" + $("scope").selectedOptions[0].text,""];
+  const record = (label,value) => {
+    if (filled(value)) lines.push(label,"",...value.split("\n").map(t => "    "+t),"");
+  };
+  record("项目",data.title);
+  if (all || data.index === 0) record("待验证的经验",data.lesson);
+  data.steps.forEach(({state,items},i) => {
+    if (i !== data.index && (!all || (state === "todo" && !items.some(filled)))) return;
+    const stage = stages[i];
+    lines.push("## 第 " + (i+1) + " 步　" + stage.name + " · " + labels[state],"", "可查 " + stage.ref,"");
+    items.forEach((s,j) => record(stage.labels[j],s));
+    const gaps = stage.labels.filter((_,j) => !filled(items[j]));
+    if (state !== "skip" && gaps.length) lines.push("待补　" + gaps.join("、"),"");
+  });
+  lines.push("接手时先查阻塞与未验证项，核实谁负责、怎样验和下一步。只在实际授权内行动，交付时说明依据与仍未验证的部分。");
+  $("preview").textContent = lines.join("\n") + "\n";
+  $("preview").scrollTop = 0;
+  $("copyState").textContent = "";
+}
+$("previewBtn").onclick = () => {
+  $("scope").selectedIndex = 0;
+  compose();
+  showDialog("handoff","查看交接");
+};
+$("scope").onchange = compose;
+$("download").onclick = () => {
+  download($("preview").textContent,"md");
+  $("copyState").textContent = "已请求下载，请确认交接文件已保存。";
+};
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("preview").textContent);
+    $("copyState").textContent = "已复制，请仅向获准的接手人或工具提供。";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($("preview"));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    $("copyState").textContent = "无法自动复制。请复制已选文字，或导出交接文件。";
+  }
+};
+loadSheet(data);
+</script>
+</body>
+</html>

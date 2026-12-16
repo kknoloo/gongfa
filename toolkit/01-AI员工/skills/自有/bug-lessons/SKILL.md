@@ -1,5 +1,6 @@
 ---
 name: "bug-lessons"
+license: MIT
 description: "Unified cross-agent error lesson ledger for Codex, Beyond Code, Claude, CodeBuddy and other agents/models: record, classify, attribute, merge by root cause, and review a category from the error catalog before similar work."
 ---
 
@@ -14,10 +15,13 @@ description: "Unified cross-agent error lesson ledger for Codex, Beyond Code, Cl
 - 敏感内容（密钥、token、密码、完整凭据）不得进库；路径、账号、主机名按需脱敏。
 
 ## 数据与生成文件（跨项目、跨 Agent 共享）
-- 原始数据（唯一事实来源，只追加）：`D:\codex-global\lessons\bugs.jsonl`
-- 错误目录（开工前先看这里）：`D:\codex-global\lessons\ERROR-CATALOG.md`
-- 详细图谱：`D:\codex-global\lessons\error-graph.md`
-- 重建脚本：`python C:\Users\BY\.codex\skills\bug-lessons\scripts\rebuild_graph.py`
+
+以下命令在本技能目录执行。请先指定自己的教训库目录（环境变量 `CODEX_LESSONS_DIR` 或参数 `--lessons-dir`），核实权限后再读写。脚本生成的示例命令如含其他电脑的路径，按当前技能目录替换。
+
+- 原始数据（唯一事实来源，只追加）：`bugs.jsonl`
+- 错误目录（开工前先看这里）：`ERROR-CATALOG.md`
+- 详细图谱：`error-graph.md`
+- 重建脚本：`python .\scripts\rebuild_graph.py`
 - 不要手改两个生成文件；只改 `bugs.jsonl` 再重建。
 
 ## Beyond Code 统一模式
@@ -30,11 +34,11 @@ description: "Unified cross-agent error lesson ledger for Codex, Beyond Code, Cl
 ## 一、开始操作前：先读错误目录，再决定是否看详情
 1. 先选本次操作的类别 `op`（可用既有类别：打包部署 / 数据与JSON / GUI前端 / 路径与导入 / 编码与序列化 / 依赖与版本 / 安全与隐私 等）。
 2. 只读该类的目录摘要，不先通读全部历史：
-   - `python C:\Users\BY\.codex\skills\bug-lessons\scripts\rebuild_graph.py --show-op "<op>"`
-   - 或直接查目录：`Select-String -Path 'D:\codex-global\lessons\ERROR-CATALOG.md' -Pattern '^## 类别：<op>' -Context 0,40`
+   - `python .\scripts\rebuild_graph.py --show-op "<op>"`
+   - 已设置环境变量时也可查目录　`Select-String -LiteralPath (Join-Path $env:CODEX_LESSONS_DIR 'ERROR-CATALOG.md') -Encoding UTF8 -Pattern '^## 类别：<op>' -Context 0,40`
 3. 摘要里命中相似现象或同一根因时，再看该系列详情：
-   - `python C:\Users\BY\.codex\skills\bug-lessons\scripts\rebuild_graph.py --show-series "<series>"`
-   - 也可以按关键词搜：`python C:\Users\BY\.codex\skills\bug-lessons\scripts\rebuild_graph.py --search "<关键词>"`
+   - `python .\scripts\rebuild_graph.py --show-series "<series>"`
+   - 也可以按关键词搜：`python .\scripts\rebuild_graph.py --search "<关键词>"`
 4. 把命中的“避免方法”变成本次检查项并实际执行；开工说明要列出本次查的类别、命中的系列和落实的检查，不能只声称查过。没有相似记录时，按该类通用安全检查处理。
 5. 同类根因再次出现时复用原 series，并同步补强对应 skill 或 AGENTS.md 的检查项；只新增一条记录不算避免。
    - 交接中的源码名先用 `rg --files` 确认。按字段定位时先搜已有目录，查到文件再读取。PowerShell 的 `rg` 位置参数只传明确路径。调用前把位置参数里的星号和花括号改为 `-g` 文件过滤条件。动态补丁先核对首尾标记和真实上下文，遇到 Prisma 等内层标签模板时，用各自的占位符保护反引号和插值，等外层字符串求值结束再还原并提交。 在 functions.exec 生成 JSON 变体时优先对象展开，调用宿主 API 前先检查是否可用。
@@ -129,7 +133,7 @@ description: "Unified cross-agent error lesson ledger for Codex, Beyond Code, Cl
 - `avoidance` 必须能直接变成一个检查动作，不要写“注意一下”。
 - 记录的**时机**：已确认的错误、用户纠正的错误、返工、工具调用失败造成无效往返，都应登记。
 - 用脚本写入可减少 JSON 转义错误：
-  `python C:\Users\BY\.codex\skills\bug-lessons\scripts\rebuild_graph.py --append '<单行 JSON>'`
+  `python .\scripts\rebuild_graph.py --append '<单行 JSON>'`
   脚本会校验必填字段、自动补来源字段并拒绝写入非法 JSON。
 
 ## 三、分类与归因
@@ -141,7 +145,7 @@ description: "Unified cross-agent error lesson ledger for Codex, Beyond Code, Cl
 ## 四、合并、复查与反哺
 - 每个系列出现 ≥2 次即“反复出现”，说明根因没被流程化；重点把 `avoidance` 固化到对应 skill 或项目 `AGENTS.md`。
 - 每次登记后运行重建脚本，刷新 `ERROR-CATALOG.md` 与 `error-graph.md`，并核对“总记录 / 系列数 / 反复出现”确实变化。
-- 新教训属于某个自定义 skill 的覆盖范围时（如打包类 → `bingdou-packaging`），把避免方法补进该 skill 的检查项，保持精简、去重。
+- 新教训适用于已获授权维护的自定义技能时，把避免方法补进该技能的检查项，保持精简、去重。
 - 每次登记后顺便检查来源是否写入：`agent`、`model` 不能缺失；旧记录显示“早期记录”是正常情况。
 
 ## 注意
@@ -178,7 +182,7 @@ description: "Unified cross-agent error lesson ledger for Codex, Beyond Code, Cl
 - 单文件测试必须进入目标 package 目录执行 `pnpm exec vp test run <相对文件>`，并在启动输出核对 cwd 与 Test Files 数量。
 - 使用 Node 测试替身验证调用时，在执行被测操作后读取 `mock.calls` 或 `mock.callCount()`。
 - 清理 Windows Git worktree 前先确认目录干净且分支已合并；`git worktree remove` 因长路径失败后，只处理该精确目录，使用短根名和 `\\?\` 扩展路径逐层删除，禁止递归删除 worktrees 根或用户主目录。
-- 纯文档的链接和表格检查优先用当前 PowerShell。需要 Python 时，先用 `Test-Path` 确认解释器，再执行 `-c "import sys; print(sys.executable)"` 验证能运行；教训脚本优先用已验证的 `D:\software\Python\python.exe`。
+- 纯文档的链接和表格检查优先用当前 PowerShell。需要 Python 时，先用 `Test-Path` 确认解释器，再执行 `-c "import sys; print(sys.executable)"` 验证能运行；教训脚本使用当前环境已验证的 Python 解释器。
 - 中文图文 PDF 先抽样提取，解析警告写到局部日志。引用表格数字或年份前，用渲染后的页面核对。
 - 在 Windows 验证后端时，先检查运行时版本、模块制式、临时目录和 Docker 服务；用原生数据库替代时使用 D 盘 ASCII 路径。原目录需保留时可映射为临时 ASCII 盘符，并从映射路径启动数据库，实测建库、迁移和查询后解除映射。
 

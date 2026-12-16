@@ -23,17 +23,21 @@
 
 开工前把下面几条命令都跑一遍，把真实输出记下来（没有输出就是空的，不许猜）。
 
-1. 本目录结构对不对：
+1. 在 `toolkit\01-AI员工` 目录检查文件。
+```powershell
+Get-ChildItem -Force | Select-Object Name
 ```
-Get-ChildItem -Directory 'D:\Develope\company-dev-standard\toolkit\01-AI员工'
-```
-期望看到：`skills`、`templates` 两个目录，`README.md`、`AI-SETUP.md`、`模型与强度怎么选.md`、`怎么验AI干得对不对.md` 四个文件。
+应能看到 `skills`、`templates`、`check-agents-layering` 和本目录的说明文件。
 
-2. 自有技能是不是齐的（应为 7 个目录、93 个文件、约 1.4 MB）：
-```
-$s='D:\Develope\company-dev-standard\toolkit\01-AI员工\skills\自有'
-(Get-ChildItem $s -Directory).Count
-(Get-ChildItem $s -Recurse -File -Force | Measure-Object Length -Sum).Sum
+2. 核对随包技能。应列出 `bug-lessons`、`gongfa-distill`，每项都有说明和许可文件。
+```powershell
+Get-ChildItem -LiteralPath '.\skills\自有' -Directory | ForEach-Object {
+    [pscustomobject]@{
+        Name = $_.Name
+        Skill = Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf
+        License = Test-Path -LiteralPath (Join-Path $_.FullName 'LICENSE') -PathType Leaf
+    }
+}
 ```
 
 3. 你用的 AI 的技能目录在哪（两条至少一条为 `True`）：
@@ -52,10 +56,10 @@ Get-ChildItem '<项目根>' -Force | Select-Object Name
 # 步骤
 
 1. **读 `README.md`**，确认这个目录里有哪四类东西；读完再动手。
-2. **先看安装计划**：在 `skills\` 目录下跑 `.\一键安装.ps1`。它只打印、不动文件，把要装的 7 个技能名念给主人听。
-3. **等确认，再执行**：主人同意后才加 `-Apply`。目标目录换成 Codex 的用 `-Dest`。
+2. **先看安装计划**　在本目录运行 `.\skills\一键安装.ps1 -List`，核对两项原创技能。此命令只列出清单。
+3. **等确认，再执行**　获得安装授权后再运行 `.\skills\一键安装.ps1 -Apply`。可用 `-Dest` 指定目标目录。
 4. **确认装上了**：按脚本结尾打印的确认命令跑一遍；再让主人**重开**一个 AI 会话，问它「有哪些技能可用」，能报出名字才算真装上。
-5. **翻清单**：打开 `skills\清单.md`，告诉主人哪些是自有（7 个）、哪些是第三方（按 `清单.md` 行数）、哪些许可已核实（4 个）、哪些未标明（55 个，以清单文末统计为准）。别跳过「未标明」这件事。
+5. **查许可**　[原创技能](skills/自有/来源与许可.md)按 MIT 许可提供。需要第三方技能时，按[清单](skills/清单.md#upstream)核对版本、来源与许可，指出尚未核实的条目。
 6. **复制模板**：`templates\AGENTS.md`（可存为项目的 `AGENTS.md`）、`templates\AI入口.md`（项目根）。目标项目已有同名文件时，先读、先给主人看差异，不要覆盖。
 7. **填占位**：只改尖括号和「按项目情况填」的地方。逐条 `Test-Path` 核实要写的路径；核不到就留占位并写「待核实」。
 8. **改边界与特例**：新模板只写特例，不再抄公司正文。做法是——第 2 节每条按「公司标准要求 X；本项目因为 Y，改成 Z」写，其中「不许 AI 碰的路径」「必须先问人的加严项」都作为**本项目特例**写进去，并逐条 `Test-Path` 核实路径真实存在；末尾保留「没写的部分一律按公司标准执行」这句，不要删。
